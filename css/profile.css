@@ -1,0 +1,1060 @@
+/* =========================================================
+   FLYRA PROFILE
+   SAME COLORS AS SUCCESS / DETAILS / PAYMENT
+========================================================= */
+
+:root {
+
+    /* =========================
+       MAIN COLORS - LIGHT
+    ========================= */
+
+    --primary-color: #086B5D;
+    --primary-hover: #043D35;
+
+    --bg-color: #F9FAFB;
+
+    --card-bg: #FFFFFF;
+
+    --text-color: #0E2A26;
+    --text-nav: #4A5565;
+
+    --text-muted: #788290;
+
+    --input-bg: #EFF8F6;
+
+    --border-color: #DCE9E6;
+
+    --shadow:
+        0 8px 30px -4px rgba(4, 61, 53, 0.10);
+
+    --badge-bg: #E7F5F1;
+
+    --btn-text: #FFFFFF;
+
+    --flight-line: #DCE9E6;
+
+    --success-color: #086B5D;
+
+    --success-soft: #C8E6E2;
+
+    --danger-bg: rgba(239, 68, 68, 0.10);
+
+    --danger-color: #DC4C4C;
+}
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark-mode {
+
+    --primary-color: #19A995;
+    --primary-hover: #087A69;
+
+    --bg-color: #071B18;
+
+    --card-bg: #0C2723;
+
+    --text-color: #F1FAF8;
+
+    --text-nav: #B5C6C3;
+
+    --text-muted: #9EB5B0;
+
+    --input-bg: #103A34;
+
+    --border-color: #28514A;
+
+    --shadow:
+        0 8px 30px -4px rgba(0, 0, 0, 0.42);
+
+    --badge-bg: #103A34;
+
+    --btn-text: #FFFFFF;
+
+    --flight-line: #294740;
+
+    --success-color: #19A995;
+
+    --success-soft: #185149;
+
+    --danger-bg: rgba(239, 68, 68, 0.15);
+
+    --danger-color: #FF7373;
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* =========================================================
+   NAVBAR
+   COMPACT HEIGHT
+========================================================= */
+
+.navbar {
+
+    height: 90px;
+    min-height: 60px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0;
+
+    background-color: var(--bg-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 1.5rem;
+
+    font-weight: bold;
+
+    color: var(--primary-color);
+}
+/* =========================================================
+   NAVBAR LINKS
+========================================================= */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: var(--text-nav);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    transition: color 0.2s ease;
+}
+
+
+.nav-links a:hover {
+
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   NAVBAR ACTIONS
+========================================================= */
+
+.nav-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   PROFILE BUTTON
+========================================================= */
+
+.profile-btn {
+
+    border: 1px solid var(--border-color);
+
+    padding: 7px 16px;
+
+    border-radius: 20px;
+
+    background: transparent;
+
+    color: var(--text-color);
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+
+.profile-btn:hover {
+
+    border-color: var(--primary-color);
+
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   THEME BUTTON
+========================================================= */
+
+.theme-btn {
+
+    background: transparent;
+
+    border: 1px solid var(--border-color);
+
+    width: 36px;
+
+    height: 36px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    color: var(--text-color);
+
+    font-size: 1rem;
+
+    transition: all 0.2s ease;
+}
+
+
+.theme-btn:hover {
+
+    border-color: var(--primary-color);
+
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.container {
+
+    max-width: 1100px;
+
+    width: 100%;
+
+    margin: 0 auto;
+
+    padding: 25px 20px;
+}
+
+
+/* =========================================================
+   PROFILE GRID
+========================================================= */
+
+.profile-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.3fr;
+
+    gap: 30px;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.card {
+
+    background: var(--card-bg);
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    border: 1px solid var(--border-color);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* =========================================================
+   AVATAR SECTION
+========================================================= */
+
+.avatar-section {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================================
+   AVATAR
+========================================================= */
+
+.avatar-wrapper {
+
+    position: relative;
+
+    width: 100px;
+
+    height: 100px;
+
+    margin: 0 auto 15px;
+}
+
+
+.avatar-wrapper img {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid var(--primary-color);
+}
+
+
+/* =========================================================
+   UPLOAD BUTTON
+========================================================= */
+
+.upload-badge {
+
+    position: absolute;
+
+    bottom: 0;
+
+    right: 0;
+
+    background: var(--primary-color);
+
+    color: var(--btn-text);
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 0.8rem;
+
+    border: 2px solid var(--card-bg);
+}
+
+
+/* =========================================================
+   USER NAME
+========================================================= */
+
+.avatar-section h2 {
+
+    color: var(--primary-color);
+
+    font-size: 1.4rem;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================================
+   ROLE
+========================================================= */
+
+.user-role {
+
+    color: var(--text-muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   PROFILE FORM
+========================================================= */
+
+.profile-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+
+/* =========================================================
+   LABEL
+========================================================= */
+
+.form-group label {
+
+    font-size: 0.85rem;
+
+    color: var(--text-muted);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.form-group input {
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    border-radius: 9px;
+
+    border: 1px solid var(--border-color);
+
+    background-color: var(--input-bg);
+
+    color: var(--text-color);
+
+    outline: none;
+
+    font-size: 0.95rem;
+
+    transition: border-color 0.2s ease;
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+========================================================= */
+
+.form-group input:focus {
+
+    border-color: var(--primary-color);
+
+    background-color: var(--input-bg);
+
+    outline: none;
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.form-group input::placeholder {
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+========================================================= */
+
+.btn-save {
+
+    background-color: var(--primary-color);
+
+    color: var(--btn-text);
+
+    border: none;
+
+    padding: 12px;
+
+    border-radius: 9px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+
+    transition: background-color 0.2s ease;
+}
+
+
+.btn-save:hover {
+
+    background-color: var(--primary-hover);
+}
+
+
+/* =========================================================
+   BOOKING DETAILS HEADER
+========================================================= */
+
+.section-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.section-header h2 {
+
+    font-size: 1.3rem;
+
+    color: var(--text-color);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.badge {
+
+    background-color: var(--badge-bg);
+
+    color: var(--primary-color);
+
+    padding: 5px 12px;
+
+    border-radius: 12px;
+
+    font-size: 0.8rem;
+
+    font-weight: 600;
+
+    border: 1px solid var(--border-color);
+}
+
+
+/* =========================================================
+   FLIGHT TICKET
+========================================================= */
+
+.flight-ticket {
+
+    background-color: var(--input-bg);
+
+    border-radius: 15px;
+
+    padding: 20px;
+
+    margin-bottom: 25px;
+
+    border: 1px dashed var(--border-color);
+}
+
+
+/* =========================================================
+   TICKET HEADER
+========================================================= */
+
+.ticket-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 0.85rem;
+
+    margin-bottom: 15px;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   CONFIRMED STATUS
+========================================================= */
+
+.status.confirmed {
+
+    color: var(--success-color);
+
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   FLIGHT ROUTE
+========================================================= */
+
+.flight-route {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+
+.flight-route h3 {
+
+    font-size: 1.8rem;
+
+    color: var(--primary-color);
+}
+
+
+.flight-route p {
+
+    font-size: 0.8rem;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   FLIGHT ICON
+========================================================= */
+
+.flight-icon {
+
+    position: relative;
+
+    color: var(--primary-color);
+
+    font-size: 1.2rem;
+
+    width: 40%;
+}
+
+
+.flight-icon .line {
+
+    height: 2px;
+
+    background: var(--flight-line);
+
+    width: 100%;
+
+    position: absolute;
+
+    top: 50%;
+
+    z-index: 0;
+}
+
+
+.flight-icon i {
+
+    position: relative;
+
+    background: var(--input-bg);
+
+    padding: 0 8px;
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   TICKET DETAILS
+========================================================= */
+
+.ticket-details {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    background: var(--card-bg);
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border-color);
+}
+
+
+/* =========================================================
+   DETAIL ITEM
+========================================================= */
+
+.detail-item span {
+
+    display: block;
+
+    font-size: 0.75rem;
+
+    color: var(--text-muted);
+
+    margin-bottom: 3px;
+}
+
+
+.detail-item strong {
+
+    font-size: 0.9rem;
+
+    color: var(--text-color);
+}
+
+
+/* =========================================================
+   TICKET ACTIONS
+========================================================= */
+
+.ticket-actions {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.btn-secondary,
+.btn-cancel {
+
+    flex: 1;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    border: none;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   DETAILS BUTTON
+========================================================= */
+
+.btn-secondary {
+
+    background: var(--primary-color);
+
+    color: var(--btn-text);
+
+    transition: background-color 0.2s ease;
+}
+
+
+.btn-secondary:hover {
+
+    background: var(--primary-hover);
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.btn-cancel {
+
+    background: var(--danger-bg);
+
+    color: var(--danger-color);
+
+    border: 1px solid rgba(239, 68, 68, 0.15);
+
+    transition: background-color 0.2s ease;
+}
+
+
+.btn-cancel:hover {
+
+    background: rgba(239, 68, 68, 0.20);
+}
+
+
+/* =========================================================
+   PAST BOOKINGS
+========================================================= */
+
+.past-bookings h3 {
+
+    font-size: 1rem;
+
+    margin-bottom: 12px;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   PAST BOOKING
+========================================================= */
+
+.past-item {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--border-color);
+
+    background-color: var(--card-bg);
+}
+
+
+/* =========================================================
+   DATE
+========================================================= */
+
+.past-item .date {
+
+    font-size: 0.8rem;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   COMPLETED
+========================================================= */
+
+.status.completed {
+
+    font-size: 0.8rem;
+
+    color: var(--text-muted);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .profile-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+
+    .navbar {
+
+        height: 60px;
+
+        min-height: 60px;
+
+        padding: 0 4%;
+    }
+
+
+    .nav-links {
+
+        gap: 15px;
+    }
+
+
+    .nav-links a {
+
+        margin: 0 8px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+
+        margin: 20px auto;
+
+        padding: 0 15px;
+    }
+
+
+    .card {
+
+        padding: 22px;
+
+        border-radius: 17px;
+    }
+
+
+    .profile-grid {
+
+        gap: 20px;
+    }
+
+
+    .navbar {
+
+        height: auto;
+
+        min-height: 60px;
+
+        padding: 10px 4%;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+
+    .logo {
+
+        font-size: 1.3rem;
+    }
+
+
+    .nav-actions {
+
+        gap: 7px;
+    }
+
+
+    .nav-links {
+
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+
+        text-align: center;
+
+        gap: 10px;
+    }
+
+
+    .nav-links a {
+
+        font-size: 13px;
+
+        margin: 0 6px;
+    }
+
+
+    .profile-btn {
+
+        padding: 6px 12px;
+
+        font-size: 13px;
+    }
+
+
+    .theme-btn {
+
+        width: 34px;
+
+        height: 34px;
+    }
+
+
+    .flight-route h3 {
+
+        font-size: 1.5rem;
+    }
+
+
+    .ticket-details {
+
+        grid-template-columns: 1fr;
+    }
+}

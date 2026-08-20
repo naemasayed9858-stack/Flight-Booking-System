@@ -1,0 +1,908 @@
+:root {
+    /* =========================
+       LOGIN PALETTE
+    ========================= */
+
+    --Frame23: #F9FAFB;
+    --Frame22: #043D35;
+    --Frame4: #4A5565;
+    --Frame12: #F3F4F6;
+    --Frame15: #AEB6C5;
+    --Frame14: #99A1AF;
+    --Frame3: #788290;
+    --Frame13: #C8E6E2;
+    --Frame6: #086B5D;
+    --Frame16: #0E2A26;
+    --Frame5: #043D35;
+
+    /* =========================
+       DETAILS COLORS
+    ========================= */
+
+    --details-card: #FFFFFF;
+
+    --flight-bg:
+        linear-gradient(
+            135deg,
+            #EDF8F5,
+            #F5F8FA
+        );
+
+    --info-bg: #EFF9F7;
+
+    --info-border: #A5D6CE;
+
+    --details-border: #E2E7E5;
+
+    --details-shadow:
+        rgba(4, 61, 53, 0.10);
+
+    --line-color: #DCE5E2;
+}
+
+
+/* =========================
+   DARK MODE
+========================= */
+
+body.dark-mode {
+
+    --Frame23: #071B18;
+    --Frame22: #A4E5DA;
+    --Frame4: #B5C6C3;
+    --Frame12: #102C28;
+    --Frame15: #506B66;
+    --Frame14: #79918D;
+    --Frame3: #9EB5B0;
+    --Frame13: #164A43;
+    --Frame6: #19A995;
+    --Frame16: #F1FAF8;
+    --Frame5: #087A69;
+
+    --details-card: #0C2723;
+
+    --flight-bg:
+        linear-gradient(
+            135deg,
+            #10352F,
+            #0A211E
+        );
+
+    --info-bg: #103A34;
+
+    --info-border: #287C70;
+
+    --details-border: #21413C;
+
+    --details-shadow:
+        rgba(0, 0, 0, 0.42);
+
+    --line-color: #284740;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+body {
+
+    background-color: var(--Frame23);
+
+    font-family: Arial, sans-serif;
+}
+
+a {
+
+    text-decoration: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.navbar-brand img {
+
+    height: 60px;
+
+    width: auto;
+}
+
+.navbar-nav .nav-link {
+
+    color: var(--Frame4);
+
+    font-weight: 500;
+
+    font-size: 14px;
+}
+
+.navbar-nav .nav-link:hover {
+
+    color: var(--Frame6) !important;
+}
+
+.btn-outline-primary {
+
+    color: var(--Frame4);
+
+    border-color: var(--Frame6);
+}
+
+.btn-outline-primary:hover {
+
+    background-color: var(--Frame6);
+
+    border-color: var(--Frame6);
+
+    color: white;
+}
+
+.btn-primary {
+
+    background-color: var(--Frame6);
+
+    border-color: var(--Frame6);
+
+    color: white !important;
+}
+
+.btn-primary:hover {
+
+    background-color: var(--Frame5);
+
+    border-color: var(--Frame5);
+
+    color: white !important;
+}
+
+
+/* =========================
+   NAV
+========================= */
+
+.container {
+
+    width: 95%;
+
+    margin: auto;
+
+    padding: 7px 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.links nav ul {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 25px;
+
+    list-style: none;
+}
+
+.links nav ul li {
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.links nav ul li:hover {
+
+    color: var(--Frame6);
+}
+
+.another {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+.another button {
+
+    padding: 13px;
+
+    border: none;
+
+    cursor: pointer;
+}
+
+.login button,
+.login button a {
+
+    background: transparent;
+
+    color: var(--Frame4);
+}
+
+.explore button {
+
+    background: var(--Frame6);
+
+    color: white;
+
+    border-radius: 8px;
+}
+
+.explore button a {
+
+    color: white;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.detailes {
+
+    width: 100%;
+
+    min-height: 100vh;
+
+    padding-bottom: 35px;
+}
+
+.container-two {
+
+    width: 82%;
+
+    max-width: 1050px;
+
+    margin: auto;
+}
+
+.nav-header {
+
+    padding: 22px 0 0;
+}
+
+.nav-header ul {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    list-style: none;
+}
+
+.nav-header ul li a {
+
+    color: var(--Frame3);
+
+    font-size: 14px;
+
+    line-height: 20px;
+}
+
+.nav-header ul li:last-child a {
+
+    color: var(--Frame4);
+}
+
+.title {
+
+    margin: 12px 0 18px;
+}
+
+.title p {
+
+    color: var(--Frame16);
+
+    font-size: 20px;
+
+    line-height: 26px;
+}
+
+
+/* =========================
+   MAIN CARD
+========================= */
+
+.detailes-top {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    padding: 26px;
+
+    border-radius: 14px;
+
+    background: var(--details-card);
+
+    border: 1px solid var(--details-border);
+
+    box-shadow:
+        0 8px 30px var(--details-shadow);
+}
+
+
+/* =========================
+   COMPANY
+========================= */
+
+.company-name {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+    padding: 7px 0 20px;
+}
+
+.company-name span {
+
+    font-size: 25px;
+}
+
+.company-name img {
+
+    border-radius: 10px;
+}
+
+.company-name p {
+
+    color: var(--Frame16);
+
+    font-size: 19px;
+}
+
+
+/* =========================
+   FLIGHT
+========================= */
+
+.flight-detailes {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 22px 20px;
+
+    border-radius: 11px;
+
+    background: var(--flight-bg);
+
+    border: 1px solid var(--details-border);
+}
+
+.part-departure,
+.part-arrival {
+
+    width: 150px;
+}
+
+.part-arrival {
+
+    text-align: right;
+}
+
+.part-departure p,
+.part-arrival p,
+.part-departure span,
+.part-arrival span {
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+
+    line-height: 20px;
+}
+
+.part-departure p,
+.part-arrival p {
+
+    margin-bottom: 6px;
+}
+
+.part-departure p:nth-of-type(2),
+.part-arrival p:nth-of-type(2) {
+
+    margin-top: 6px;
+
+    margin-bottom: 3px;
+}
+
+.part-departure span,
+.part-arrival span {
+
+    display: block;
+}
+
+
+/* =========================
+   FLIGHT DURATION
+========================= */
+
+.flight-duration {
+
+    width: 320px;
+
+    text-align: center;
+}
+
+.flight-line {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.dot {
+
+    width: 9px;
+
+    height: 9px;
+
+    min-width: 9px;
+
+    border-radius: 50%;
+
+    background: var(--Frame6);
+}
+
+.line {
+
+    width: 85px;
+
+    height: 1px;
+
+    border-top: 1px dashed var(--Frame4);
+}
+
+.plane {
+
+    margin: 0 8px;
+
+    color: var(--Frame6);
+
+    font-size: 19px;
+}
+
+.duration {
+
+    margin-top: 6px;
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+
+    line-height: 19px;
+}
+
+.stops {
+
+    color: var(--Frame3);
+
+    font-size: 13px;
+
+    line-height: 17px;
+}
+
+
+/* =========================
+   BAGGAGE
+========================= */
+
+.baggage-information {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+
+    margin-top: 16px;
+}
+
+.baggage-information .bag,
+.baggage-information .amen {
+
+    width: 100%;
+
+    min-height: 140px;
+
+    padding: 20px;
+
+    border: 1px solid var(--details-border);
+
+    border-radius: 11px;
+
+    background: var(--details-card);
+}
+
+.bag > p,
+.amen > p {
+
+    margin-bottom: 13px;
+
+    color: var(--Frame16);
+
+    font-size: 15px;
+}
+
+.bag > div {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 6px 0;
+}
+
+.bag > div p,
+.bag > div span {
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   AMENITIES
+========================= */
+
+.type {
+
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px 20px;
+}
+
+.type .one {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    padding: 5px 0;
+}
+
+.type .one i {
+
+    color: var(--Frame6);
+
+    font-size: 14px;
+
+    padding-top: 3px;
+}
+
+.type > div p {
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+}
+
+
+/* =========================
+   FARE
+========================= */
+
+.fare-break {
+
+    width: 100%;
+
+    padding-top: 20px;
+
+    margin-top: 17px;
+
+    border-top: 1px solid var(--line-color);
+}
+
+.fare-break > p {
+
+    margin-bottom: 11px;
+
+    color: var(--Frame16);
+
+    font-size: 15px;
+}
+
+.baseFare,
+.taxes,
+.totalprice {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 5px 0;
+}
+
+.baseFare p,
+.taxes p,
+.baseFare span,
+.taxes p:last-child {
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+}
+
+.linetwo {
+
+    width: 100%;
+
+    height: 1px;
+
+    margin: 8px 0;
+
+    background: var(--line-color);
+}
+
+.totalprice p {
+
+    color: var(--Frame16);
+
+    font-size: 14px;
+}
+
+.totalprice span {
+
+    color: var(--Frame6);
+
+    font-size: 20px;
+}
+
+
+/* =========================
+   IMPORTANT INFORMATION
+========================= */
+
+.important-info {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    margin: 18px 0;
+
+    padding: 22px 24px;
+
+    border: 1px solid var(--info-border);
+
+    border-radius: 11px;
+
+    background: var(--info-bg);
+}
+
+.important-info > p {
+
+    margin-bottom: 12px;
+
+    color: var(--Frame22);
+
+    font-size: 17px;
+}
+
+.step-one {
+
+    padding: 6px 0;
+}
+
+.step-one p {
+
+    margin-bottom: 6px;
+
+    color: var(--Frame16);
+
+    font-size: 14px;
+}
+
+.step-one span {
+
+    color: var(--Frame4);
+
+    font-size: 13px;
+
+    line-height: 20px;
+}
+
+
+/* =========================
+   FINAL TOTAL
+========================= */
+
+.final-total {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 20px 24px;
+
+    border-radius: 11px;
+
+    background: var(--details-card);
+
+    border: 1px solid var(--details-border);
+
+    box-shadow:
+        0 8px 30px var(--details-shadow);
+}
+
+.total p {
+
+    margin-bottom: 4px;
+
+    color: var(--Frame4);
+
+    font-size: 14px;
+}
+
+.total span {
+
+    color: var(--Frame6);
+
+    font-size: 20px;
+}
+
+.continue-booking button {
+
+    height: 42px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: var(--Frame6);
+
+    cursor: pointer;
+}
+
+.continue-booking button:hover {
+
+    background: var(--Frame5);
+}
+
+.continue-booking button a {
+
+    color: white;
+
+    font-size: 14px;
+}
+
+.continue-booking button i {
+
+    color: white;
+
+    font-size: 12px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .container-two {
+
+        width: 88%;
+    }
+
+    .flight-detailes {
+
+        padding: 20px 14px;
+    }
+
+    .flight-duration {
+
+        width: 260px;
+    }
+
+    .line {
+
+        width: 60px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .container-two {
+
+        width: 92%;
+    }
+
+    .baggage-information {
+
+        grid-template-columns: 1fr;
+    }
+
+    .flight-detailes {
+
+        flex-direction: column;
+
+        gap: 20px;
+    }
+
+    .part-departure,
+    .part-arrival,
+    .flight-duration {
+
+        width: 100%;
+    }
+
+    .part-departure,
+    .part-arrival {
+
+        text-align: center;
+    }
+
+    .final-total {
+
+        gap: 15px;
+    }
+}

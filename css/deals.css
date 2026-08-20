@@ -1,0 +1,299 @@
+:root{
+    --Frame23: #F9FAFB;
+    --Frame22: #043D35;
+    --Frame4: #4A5565;
+    --Frame12: #F3F4F6;
+    --Frame15: #AEB6C5;
+    --Frame14: #99A1AF;
+    --Frame3: #788290;
+    --Frame13: #C8E6E2;
+    --Frame6: #086B5D;
+    --Frame16: #0E2A26;
+    --Frame5: #043D35;
+}
+*{
+    padding: 0px;
+    margin: 0px;
+}
+
+.hero{
+display: flex;
+height: 289px;
+padding: 64px;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.hero h1{
+    color: var(--Frame5);
+}
+.hero p{
+    color: var(--Frame4);
+    font-size: 20px;
+}
+.region{
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--Frame6);
+}
+.offer-card{
+    
+    background-color: white;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.10), 0 1px 2px -1px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.3s ease;
+    overflow: hidden;
+    
+}
+.offer-card:hover {
+transform: translateY(-5px);
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+cursor: pointer;
+}
+
+.image-container img{
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+.image-container {
+    position: relative;
+}
+
+.off {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #f15a29;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.body{
+    padding: 12px 24px 24px 24px;
+}
+.body h6{
+    font-size: 20px;
+    font-weight:600;
+    color:var(--Frame16);
+    margin-bottom: 8px;
+}
+.destination-tag{
+    padding: 2px 10px;
+    background-color: #C8E6E2;
+    color: #086B5D;
+    border-radius: 50px;
+     width: fit-content;
+    white-space: nowrap;
+}
+
+.tags{
+    display: flex;
+    gap: 10px; 
+}
+hr {
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.6);
+
+}
+.cta{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.offer-details{
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+    color: #F3F4F6;
+    background-color: var(--Frame6);
+    border: none;
+    border-radius: 6px;
+    width: fit-content;
+    height: fit-content;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.offer-details:hover {
+  background-color: var(--Frame5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.25);
+}
+.offer-details:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(25, 135, 84, 0.2);
+}
+.valid-until{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* =========================================================
+   DARK MODE - OFFER PAGE
+   SAME FLYRA PALETTE
+========================================================= */
+
+body.dark-mode {
+
+    --Frame23: #071B18;
+    --Frame22: #A4E5DA;
+    --Frame4: #B5C6C3;
+    --Frame12: #102C28;
+    --Frame15: #506B66;
+    --Frame14: #79918D;
+    --Frame3: #9EB5B0;
+    --Frame13: #164A43;
+    --Frame6: #19A995;
+    --Frame16: #F1FAF8;
+    --Frame5: #A4E5DA;
+}
+
+
+/* =========================================================
+   PAGE BACKGROUND
+========================================================= */
+
+body.dark-mode {
+
+    background-color: var(--Frame23);
+    color: var(--Frame16);
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+body.dark-mode .hero {
+
+    background-color: var(--Frame23);
+}
+
+
+body.dark-mode .hero h1 {
+
+    color: var(--Frame16);
+}
+
+
+body.dark-mode .hero p {
+
+    color: var(--Frame4);
+}
+
+
+body.dark-mode .region {
+
+    color: var(--Frame6);
+}
+
+
+/* =========================================================
+   OFFER CARD
+========================================================= */
+
+body.dark-mode .offer-card {
+
+    background-color: #0C2723;
+
+    border: 1px solid #21413C;
+
+    box-shadow:
+        0 8px 28px rgba(0, 0, 0, 0.40);
+}
+
+
+body.dark-mode .offer-card:hover {
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.55);
+
+    border-color: var(--Frame13);
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
+
+body.dark-mode .body {
+
+    background-color: #0C2723;
+}
+
+
+body.dark-mode .body h6 {
+
+    color: var(--Frame16);
+}
+
+
+/* =========================================================
+   DESTINATION TAG
+========================================================= */
+
+body.dark-mode .destination-tag {
+
+    background-color: var(--Frame13);
+
+    color: var(--Frame6);
+}
+
+
+/* =========================================================
+   DIVIDER
+========================================================= */
+
+body.dark-mode hr {
+
+    border-top-color: #294943;
+}
+
+
+/* =========================================================
+   VALID UNTIL
+========================================================= */
+
+body.dark-mode .valid-until {
+
+    color: var(--Frame4);
+}
+
+
+/* =========================================================
+   OFFER BUTTON
+========================================================= */
+
+body.dark-mode .offer-details {
+
+    background-color: var(--Frame6);
+
+    color: #FFFFFF;
+}
+
+
+body.dark-mode .offer-details:hover {
+
+    background-color: #087A69;
+
+    box-shadow:
+        0 4px 12px rgba(25, 169, 149, 0.25);
+}
+
+
+/* =========================================================
+   DISCOUNT BADGE
+========================================================= */
+
+body.dark-mode .off {
+
+    background-color: #F15A29;
+
+    color: #FFFFFF;
+}
+

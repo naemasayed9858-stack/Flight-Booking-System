@@ -1,0 +1,199 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+body {
+  background-color: #0f172a;
+  color: #ffffff;
+}
+nav div .navbar-brand {
+  filter: brightness(0) saturate(100%) invert(24%) sepia(58%) saturate(793%)
+    hue-rotate(131deg) brightness(94%) contrast(94%);
+}
+.nav-link {
+  color: white;
+}
+.hero-1 {
+  height: 40rem;
+  background-image: url(../images/home/img.jpg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  justify-content: space-evenly;
+  align-items: center;
+}
+.hero-1::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 11, 18, 0.5);
+}
+
+.hero-1 > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-1 .text-center {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 5rem;
+}
+
+.hero-1 h1 {
+  color: #ffffff;
+  font-size: clamp(2.6rem, 5vw, 5rem);
+  line-height: 1.1;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 18px #00000059;
+}
+
+.hero-1 .text-center p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.15rem;
+  line-height: 1.8;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-2,
+.hero-4 {
+  justify-content: space-evenly;
+  align-items: center;
+}
+.hlinear {
+  color: #2dd4bf;
+}
+.txt {
+  color: #0a4d45;
+}
+.card {
+  background-color: #252525;
+  color: #f1f1f1;
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #19e8d0;
+}
+.img {
+  width: 30rem;
+  height: 25rem;
+}
+.crd-flights {
+  width: 16rem;
+  height: 10rem;
+  background-color: #2dd4bf;
+  border-radius: 20px;
+  text-align: center;
+}
+form {
+  width: 80%;
+  margin: auto;
+  background-color: #181818;
+  border-radius: 20px;
+}
+#cntfrm,
+#cntto,
+#dptr,
+#srcfl {
+  width: 15rem;
+  text-align: center;
+  height: 4rem;
+  border: none;
+  border-radius: 10px;
+  background-color: #2b2b2b;
+  color: #d1d5db;
+  cursor: pointer;
+}
+#swap {
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background-color: #143f3a;
+  color: #2dd4bf;
+  cursor: pointer;
+  transition: 0.5s;
+}
+#swap:hover {
+  transform: rotate(180deg);
+}
+
+#srcfl {
+  border-radius: 10px;
+  background-color: #087568;
+  color: #ffffff;
+  transition: 0.5s;
+}
+#srcfl:hover {
+  background-color: #066258;
+  transform: translateY(-10px);
+}
+.dfitler {
+  width: 6rem;
+  color: #d1d5db;
+  border: none;
+  border-radius: 20px;
+  transition: 0.5s;
+}
+.dfitler:hover {
+  color: #2dd4bf;
+  transform: translateY(-10px);
+}
+.dfitler.active {
+  background-color: #075e54;
+  color: #ffffff;
+}
+.destination-card {
+  height: 20rem;
+  background-color: #181818;
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition:
+    transform 0.5s ease,
+    box-shadow 0.2s ease;
+}
+
+.destination-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 -5px 15px #19e8d0;
+}
+.destination-image {
+  width: 100%;
+  height: 8rem;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.destination-body {
+  padding: 0.5rem;
+}
+.destination-price {
+  background-color: #143f3a;
+  color: #2dd4bf;
+  padding: 0.5rem;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.destination-description {
+  color: #a3a3a3;
+  height: 3.5rem;
+}
+.destination-button {
+  width: 100%;
+  height: 2rem;
+  border: 1px solid #2dd4bf;
+  border-radius: 10px;
+  background-color: #181818;
+  color: #2dd4bf;
+  cursor: pointer;
+  transition: 0.5s;
+}
+.destination-button:hover {
+  background-color: #2dd4bf;
+  color: #ffffff;
+}

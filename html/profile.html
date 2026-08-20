@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyra - User Profile</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script> -->
+ <link rel="stylesheet" href="../css/login.css">
+   <link rel="stylesheet" href="../css/profile.css">
+           
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+         <img src="../assets/image 15.svg" alt="">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <div class="navbar-nav mx-auto">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="flights.html">Destinations</a>
+            <a class="nav-link" href="deals.html">Offers</a>
+            <a class="nav-link" href="profile.html">Profile</a>
+            <a class="nav-link" href="contact.html">Contact Us</a>
+            
+          </div>
+          <a href="login.html" class="login-btn desktop-login">
+            Login
+          </a>
+          <button id="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+    <!-- Main Content -->
+   <main class="container">
+        <div class="profile-grid">
+            
+            <!-- SECTION 1: Personal Information -->
+            <section class="card personal-section">
+                <div class="avatar-section">
+                    <div class="avatar-wrapper">
+                        <img src="https://via.placeholder.com/120" id="profile-img" alt="User Avatar">
+                        <label for="image-upload" class="upload-badge">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    </div>
+                    <h2 id="display-name">Naema Sayed</h2>
+                    <p class="user-role">Passenger / Traveler</p>
+                </div>
+
+                <form id="profile-form" class="profile-form">
+                    <div class="form-group">
+                        <label for="full-name"><i class="fa-regular fa-user"></i> Full Name</label>
+                        <input type="text" id="full-name" value="Naema Sayed" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fa-regular fa-envelope"></i> Email Address</label>
+                        <input type="email" id="email" value="naemasayed@gmail.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fa-solid fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phone" value="+20 123 456 7890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passport"><i class="fa-solid fa-passport"></i> Passport Number</label>
+                        <input type="text" id="passport" value="A12345678">
+                    </div>
+
+                    <button type="submit" class="btn-save">Save Info</button>
+                </form>
+            </section>
+
+            <!-- SECTION 2: Booking Details -->
+            <section class="card booking-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-ticket"></i> My Flight Bookings</h2>
+                    <span class="badge">Active Ticket</span>
+                </div>
+
+                <!-- Ticket Card -->
+                <div class="flight-ticket">
+                    <div class="ticket-header">
+                        <span class="airline">Flyra Express • FL-902</span>
+                        <span class="status confirmed">Confirmed</span>
+                    </div>
+
+                    <div class="flight-route">
+                        <div class="city">
+                            <h3>CAI</h3>
+                            <p>Cairo</p>
+                        </div>
+                        <div class="flight-icon">
+                            <i class="fa-solid fa-plane"></i>
+                            <div class="line"></div>
+                        </div>
+                        <div class="city">
+                            <h3>DXB</h3>
+                            <p>Dubai</p>
+                        </div>
+                    </div>
+
+                    <div class="ticket-details">
+                        <div class="detail-item">
+                            <span>Date</span>
+                            <strong>25 Aug, 2026</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Time</span>
+                            <strong>10:30 AM</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Seat</span>
+                            <strong>14B (Economy)</strong>
+                        </div>
+                        <div class="detail-item">
+                            <span>Gate</span>
+                            <strong>G04</strong>
+                        </div>
+                    </div>
+
+                    <div class="ticket-actions">
+                        <button class="btn-cancel">Cancel Flight</button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity / Past Bookings -->
+                <div class="past-bookings">
+                    <h3>Recent Trips</h3>
+                    <div class="past-item">
+                        <div>
+                            <strong>Cairo (CAI) ➔ London (LHR)</strong>
+                            <p class="date">12 May 2026</p>
+                        </div>
+                        <span class="status completed">Completed</span>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+         <script type="module" src="../js/navbar.js"></script>
+         <script type="module" src="../js/profile.js"></script>
+</body>
+</html>

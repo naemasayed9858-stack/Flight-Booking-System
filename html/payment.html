@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/payment.css">
+    <link rel="stylesheet" href="../css/flight-details.css">
+     <link rel="stylesheet" href="../css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-Avb2QiuDEEvB4bZJYdft2mNjVShBftLdPG8FJ0V7irTLQ8Uo0qcPxh4Plq7G5tGm0rU+1SPhVotteLpBERwTkw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- <link rel="stylesheet" href="../css/success.css"> -->
+    <title>Payment</title>
+</head>
+
+<body>
+     <!-- <header class="header">
+        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
+            <div class="container">
+                <a class="navbar-brand" href="./index.html">
+                    <img src="../assets/image 15.svg" alt="Flyra" class="logo-img">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="./index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="./contact.html">Contact Us</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link btn px-3" href="../html/login.html">Login</a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link here btn btn-primary  text-light px-3" href="">Explore Flights <i
+                                    class="fa-solid fa-arrow-trend-up ms-2"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header> -->
+     <header>
+    <nav class="navbar navbar-expand-md">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="../assets/image 15.svg" alt="">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <div class="navbar-nav mx-auto">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="flights.html">Destinations</a>
+            <a class="nav-link" href="deals.html">Offers</a>
+                        <a class="nav-link" href="profile.html">Profile</a>
+            <a class="nav-link" href="contact.html">Contact Us</a>
+            <a class="nav-link mobile-login" href="login.html">
+              Login
+            </a>
+          </div>
+          <a href="login.html" class="login-btn desktop-login">
+            Login
+          </a>
+          <button id="theme-toggle">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+    <section class="payment-info">
+        <div class="all">
+            <div class="nav-header">
+                <ul>
+                    <li><a href="../html/index.html">Home</a></li> >
+                    <li><a href="../html/flights.html">Flights</a></li> >
+                    <li><a href="../html/flight-details.html">Detailes</a></li> >
+                    <li><a href="../html/payment.html">Payment</a></li>
+
+                </ul>
+                <div class="title">
+                    <p>Passengers & Payment Information</p>
+                </div>
+            </div>
+            <div class="info-content">
+                <div class="left-column">
+                    <div class="passenger-infor">
+                        <p>Passenger Information</p>
+                        <div class="fields">
+                            <form action="" class="form">
+                                <div class="top">
+                                    <div class="left">
+                                        <div class="first-name">
+                                            <label for="first_name">First Name *</label> <br>
+                                            <input type="text" placeholder="naema" id="first_name">
+                                        </div>
+                                        <div class="email">
+                                            <label for="email">Email *</label> <br>
+                                            <input type="email" placeholder="naema@gmail.com" id="email">
+                                        </div>
+                                    </div>
+
+                                    <div class="right">
+                                        <div class="last-name">
+                                            <label for="last_name">Last Name *</label> <br>
+                                            <input type="text" placeholder="sayed" id="last_name">
+                                        </div>
+                                        <div class="phone">
+                                            <label for="phone">Phone *</label> <br>
+                                            <input type="tel" placeholder="01187653456" id="phone">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="buttom">
+                                    <label for="nationality">Nationality *</label> <br>
+                                    <input type="text" placeholder="United States" id="nationality">
+                                </div>
+
+
+                            </form>
+                        </div>
+                    </div>
+                    <div class="payment_method">
+                        <p>Payment Method</p>
+                        <div class="cards">
+                            <div class="card-one">
+                                <input type="radio" id="card" name="payment" >
+                                <label for="card">
+                                    <i class="fa-regular fa-credit-card"></i> Card
+                                </label>
+                            </div>
+                            <div class="card-two">
+                                <input type="radio" id="bank" name="payment">
+                                <label for="bank">
+                                    <i class="fa-solid fa-building-columns"></i> Bank
+                                </label>
+                            </div>
+                            <div class="card-three">
+                                <input type="radio" id="wallet" name="payment">
+                                <label for="wallet">
+                                    <i class="fa-solid fa-wallet"></i> Wallet
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="payment-fields">
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-details">
+                       
+                    </div>
+
+                    <div class="pricing-details">
+                       
+                    </div>
+
+                    <button class="confirm-btn">Confirm Booking</button>
+                    <p class="terms">By booking, you agree to our Terms & Conditions</p>
+
+                </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            </div>
+    </section>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/payment.js"></script>
+     <script src="../js/navbar.js"></script>
+</body>
+
+</html>
