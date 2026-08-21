@@ -47,6 +47,23 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-top: 80px;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    background-color: rgba(255, 255, 255, 0.493);
+    /* backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); */
 }
 
 .nav-links {
@@ -128,9 +145,9 @@ body {
   gap: 15px;
 }
 
-svg {
+/* svg {
   filter: brightness(0) saturate(100%) invert(24%) sepia(58%) saturate(793%) hue-rotate(131deg) brightness(94%) contrast(94%);
-}
+} */
 
 #theme-toggle {
   width: 40px;
@@ -414,6 +431,14 @@ svg {
 
 .dark-mode .nav-links {
   background-color: #121212;
+}
+
+.dark-mode .navbar {
+    background-color: #121212;
+}
+
+.dark-mode .navbar.scrolled {
+    background-color: rgba(18, 18, 18, 0.493);
 }
 
 @media (max-width: 991px) {

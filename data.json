@@ -1,15 +1,6 @@
 {
   "users": [
-    {
-      "_id": "3",
-      "firstName": "naema",
-      "lastName": "sayed",
-      "email": "naemasayed@gmail.com",
-      "password": "naema*658A",
-      "phone": "01158306986",
-      "nationality": "Kuwaiti",
-      "id": "_vEk5k78qdY"
-    }
+   
   ],
   "airlines": [
     {

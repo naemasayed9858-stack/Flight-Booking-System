@@ -1,101 +1,26 @@
 import { getDestinations } from "./data.js";
-const darkMode = document.getElementById("themeBtn");
 const ctfm = document.getElementById("cntfrm");
 const cnto = document.getElementById("cntto");
 const dpt = document.getElementById("dptr");
 const swap = document.getElementById("swap");
-let lg = document.getElementById("log");
 const form = document.querySelector("form");
 const optgroub = [...document.querySelectorAll("optgroup")];
-const destinationsContainer = document.getElementById("destinationsContainer");
-const destinationFilters = [...document.querySelectorAll(".dfitler")];
-let user = localStorage.getItem("currentUser") || "";
 let dateerr = document.getElementById("dateErr");
 const toerr = document.getElementById("toErr");
 let dfilter = [];
-let mode = document.getElementById("styles");
-(() => {
-  if (user) {
-    lg.textContent = "sign out";
-    lg.classList.replace("btn-outline-success", "btn-outline-danger");
-  }
-})();
-
-lg.addEventListener("click", () => {
-  if (user) {
-    user = "";
-    localStorage.removeItem("currentUser");
-    lg.textContent = "Login";
-    lg.classList.replace("btn-outline-danger", "btn-outline-success");
-  } else {
-    location.href = "../html/login.html";
-  }
+const destContain = document.getElementById("destContain");
+const sections = document.querySelectorAll(
+  ".hero-1, .hero-2, .hero-3, .hero-4, .hero-5",
+);
+sections[0].classList.add("visible");
+window.addEventListener("scroll", () => {
+  sections.forEach((section) => {
+    if (window.scrollY >= section.offsetTop - window.innerHeight / 2) {
+      section.classList.add("visible");
+    }
+  });
 });
-
-function changeMode() {
-  let theme = localStorage.getItem("theme");
-  if (theme === "light") {
-    mode.setAttribute("href", "../css/dark-mode.css");
-    document
-      .getElementById("themeIcon")
-      .classList.replace("bi-moon-fill", "bi-brightness-high");
-    localStorage.setItem("theme", "dark");
-  } else {
-    mode.setAttribute("href", "../css/index.css");
-    document
-      .getElementById("themeIcon")
-      .classList.replace("bi-brightness-high", "bi-moon-fill");
-    localStorage.setItem("theme", "light");
-  }
-}
-
-(function getMode() {
-  let theme = localStorage.getItem("theme");
-  if (theme === "dark") {
-    mode.setAttribute("href", "../css/dark-mode.css");
-    document
-      .getElementById("themeIcon")
-      .classList.replace("bi-moon-fill", "bi-brightness-high");
-  } else {
-    mode.setAttribute("href", "../css/index.css");
-    document
-      .getElementById("themeIcon")
-      .classList.replace("bi-brightness-high", "bi-moon-fill");
-  }
-})();
-
-darkMode.addEventListener("click", changeMode);
-
-form.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const today = new Date().toISOString().split("T")[0];
-  if (!dpt.value || dpt.value < today) {
-    dpt.style.outline = "1px solid red";
-    dateErr.textContent = "Please select a valid future date.";
-    return;
-  }
-  dpt.style.outline = "none";
-  dateErr.textContent = "";
-
-  if (ctfm.value === cnto.value) {
-    cnto.style.outline = "1px solid red";
-    toerr.textContent = "Departure and destination cannot be the same.";
-    return;
-  }
-  cnto.style.outline = "none";
-  const searchData = {
-    from: ctfm.value,
-    to: cnto.value,
-    date: dpt.value,
-  };
-  localStorage.setItem("flight_search", JSON.stringify(searchData));
-  window.location.href = "./flights.html";
-});
-
-swap.addEventListener("click", () => {
-  [ctfm.value, cnto.value] = [cnto.value, ctfm.value];
-});
-async function getData() {
+(async function getData() {
   try {
     dfilter = await getDestinations();
     for (const elm of dfilter) {
@@ -124,12 +49,64 @@ async function getData() {
   } catch (err) {
     console.log(err);
   }
+})();
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const today = new Date().toISOString().split("T")[0];
+
+  if (ctfm.value === cnto.value && (!dpt.value || dpt.value < today)) {
+    dpt.style.outline = "1px solid red";
+    dateErr.textContent = "Please select a valid future date.";
+    cnto.style.outline = "1px solid red";
+    toerr.textContent = "Departure and destination cannot be the same.";
+    cnto.style.outline = "none";
+    return;
+  }
+  if (!dpt.value || dpt.value < today) {
+    dpt.style.outline = "1px solid red";
+    dateErr.textContent = "Please select a valid future date.";
+    toerr.textContent = "";
+    return;
+  }
+  dpt.style.outline = "none";
+  dateErr.textContent = "";
+
+  if (ctfm.value === cnto.value) {
+    cnto.style.outline = "1px solid red";
+    toerr.textContent = "Departure and destination cannot be the same.";
+    return;
+  }
+  cnto.style.outline = "none";
+  toerr.textContent = "";
+  const searchData = {
+    from: ctfm.value,
+    to: cnto.value,
+    date: dpt.value,
+  };
+  localStorage.setItem("flight_search", JSON.stringify(searchData));
+  window.location.href = "./flights.html";
+});
+swap.addEventListener("click", () => {
+  [ctfm.value, cnto.value] = [cnto.value, ctfm.value];
+});
+function getRandom() {
+  return Math.round(Math.random() * 11);
 }
+
+const imgUniq = [];
+
 function displayDestinations(data) {
-  destinationsContainer.innerHTML = "";
-  for (const elm of data) {
-    destinationsContainer.innerHTML += `
-      <div class="col-10 col-md-6 col-lg-3 flex-wrap fl">
+  destContain.innerHTML = "";
+  for (let i = 0; i < 4; i++) {
+    let elm = data[getRandom()];
+    if (imgUniq.includes(elm)) {
+      i--;
+      continue;
+    }
+    imgUniq.push(elm);
+    destContain.innerHTML += `
+      <div class="col-10 col-md-6 col-lg-3 flex-wrap">
         <div class="destination-card">
           <img
             src= "../images/destination/${elm.name.toLowerCase()}.jpg"
@@ -172,18 +149,3 @@ function displayDestinations(data) {
     });
   });
 }
-destinationFilters.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    destinationFilters.forEach((elm) => {
-      elm.classList.remove("active");
-    });
-    btn.classList.add("active");
-    const region = btn.dataset.region;
-    const data =
-      region === "all"
-        ? dfilter
-        : dfilter.filter((elm) => elm.region.toLowerCase() === region);
-    displayDestinations(data);
-  });
-});
-getData();
