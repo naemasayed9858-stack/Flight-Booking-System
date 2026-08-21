@@ -13,10 +13,11 @@
   --White: #FFFFFF;
   --Shadow: rgba(0, 0, 0, 0.03);
   --ButtonHover: #086B5D;
+  --CardBg: #FFFFFF;
+  --CardBorder: #F3F4F6;
 }
 
 .dark-mode {
-  --Frame23: #121212;
   --Frame22: #0A5A4F;
   --Frame4: #D1D5DB;
   --Frame12: #2A2A2A;
@@ -30,6 +31,10 @@
   --White: #1E1E1E;
   --Shadow: rgba(255, 255, 255, 0.05);
   --ButtonHover: #0EA58F;
+  --Frame23: #121212;
+  --CardBg: #181818;
+  --CardBorder: #2A2A2A;
+  --White: #1E1E1E;
 }
 
 * {
@@ -46,6 +51,23 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding-top: 80px;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+  background-color: rgba(255, 255, 255, 0.493);
+  /* backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); */
 }
 
 .nav-links {
@@ -112,13 +134,15 @@ body {
 }
 
 .auth-card {
-  background-color: var(--White);
+  background-color: var(--CardBg);
   width: 100%;
   max-width: 480px;
   padding: 40px;
-  border: 1px solid var(--Frame12);
+  border: 1px solid var(--CardBorder);
   border-radius: 20px;
   box-shadow: 0 4px 25px var(--Shadow);
+  transition: background-color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .auth-header {
@@ -154,6 +178,16 @@ body {
   font-size: 13px;
   color: var(--Frame4);
   font-weight: 500;
+}
+
+.form-control {
+  background-color: #FFFFFF;
+  color: #0E2A26;
+  border-color: #AEB6C5;
+}
+
+.form-control::placeholder {
+  color: #99A1AF;
 }
 
 .input-field {
@@ -317,9 +351,9 @@ body {
   height: 18px;
 }
 
-svg {
+/* svg {
   filter: brightness(0) saturate(100%) invert(24%) sepia(58%) saturate(793%) hue-rotate(131deg) brightness(94%) contrast(94%);
-}
+} */
 
 .logo {
   width: 137px;
@@ -331,6 +365,24 @@ svg {
   display: flex;
   align-items: center;
   gap: 15px;
+}
+
+.form-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgot-password {
+  color: var(--Frame4);
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+  color: var(--Frame6);
 }
 
 .login-btn {
@@ -398,6 +450,34 @@ svg {
 
 .dark-mode .navbar-toggler {
   color: #ffffff !important;
+}
+
+.dark-mode .navbar {
+  background-color: #121212;
+}
+
+.dark-mode .navbar.scrolled {
+  background-color: rgba(18, 18, 18, 0.493);
+}
+
+.dark-mode .form-control,
+.dark-mode .input-field input {
+    background-color: #0D1117 !important;
+    color: #F9FAFB !important;
+    border-color: #374151 !important;
+}
+
+.dark-mode .form-control::placeholder,
+.dark-mode .input-field input::placeholder {
+    color: #9CA3AF !important;
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .input-field input:focus {
+    background-color: #0D1117 !important;
+    color: #F9FAFB !important;
+    border-color: var(--Frame6) !important;
+    box-shadow: 0 0 0 2px var(--Frame13) !important;
 }
 
 @media (max-width: 991px) {

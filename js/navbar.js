@@ -2,176 +2,60 @@
 // Login / Logout
 // ===============================
 
-let currentUser =
-  localStorage.getItem("currentUser");
+const authBtn = document.getElementById("auth-btn");
+let profile = document.getElementsByClassName("nav-link")[3];
+const currentUser = localStorage.getItem("currentUser");
 
-const desktopLogout =
-  document.getElementById("desktopLogout");
+(function updateAuthButton() {
+  if (currentUser) {
+    authBtn.textContent = "Logout";
+    profile.style.display = "inline-block";
+  } else {
+    authBtn.textContent = "Login";
+    profile.style.display = "none";
+  }
+})();
 
-const mobileLogout =
-  document.getElementById("mobileLogout");
-
-
-// ===============================
-// Logout
-// ===============================
-
-function logout() {
-
-  localStorage.removeItem("currentUser");
-
-  window.location.href =
-    "../html/login.html";
-}
-
-
-// ===============================
-// Desktop Logout
-// ===============================
-
-if (desktopLogout) {
-
-  desktopLogout.addEventListener(
-    "click",
-    logout
-  );
-
-}
-
-
-// ===============================
-// Mobile Logout
-// ===============================
-
-if (mobileLogout) {
-
-  mobileLogout.addEventListener(
-    "click",
-    function (e) {
-
-      e.preventDefault();
-
-      logout();
-
+try {
+  authBtn.addEventListener("click", () => {
+    if (currentUser) {
+      localStorage.removeItem("currentUser");
     }
-  );
-
+    window.location.href = "../html/login.html";
+  });
+} catch (err) {
+  console.log(err.messege);
 }
-
 
 // ===============================
 // Theme
 // ===============================
 
-const themeToggle =
-  document.getElementById("theme-toggle");
+const themeToggle = document.getElementById("theme-toggle");
 
-if (themeToggle) {
-
-  const themeIcon =
-    themeToggle.querySelector("i");
-
-
-  const savedTheme =
-    localStorage.getItem("theme");
-
-
-  // Load saved theme
-
+try {
+  const themeIcon = themeToggle.querySelector("i");
+  const savedTheme = localStorage.getItem("theme");
   if (savedTheme === "dark") {
-
-    document.body.classList.add(
-      "dark-mode"
-    );
-
-    if (themeIcon) {
-
-      themeIcon.classList.remove(
-        "fa-moon"
-      );
-
-      themeIcon.classList.add(
-        "fa-sun"
-      );
-
-    }
-
+    document.body.classList.add("dark-mode");
+    themeIcon.classList.remove("fa-moon");
+    themeIcon.classList.add("fa-sun");
   }
 
-
-  // Toggle theme
-
-  themeToggle.addEventListener(
-    "click",
-    function () {
-
-      document.body.classList.toggle(
-        "dark-mode"
-      );
-
-
-      if (
-        document.body.classList.contains(
-          "dark-mode"
-        )
-      ) {
-
-        localStorage.setItem(
-          "theme",
-          "dark"
-        );
-
-
-        if (themeIcon) {
-
-          themeIcon.classList.remove(
-            "fa-moon"
-          );
-
-          themeIcon.classList.add(
-            "fa-sun"
-          );
-
-        }
-
-      } else {
-
-        localStorage.setItem(
-          "theme",
-          "light"
-        );
-
-
-        if (themeIcon) {
-
-          themeIcon.classList.remove(
-            "fa-sun"
-          );
-
-          themeIcon.classList.add(
-            "fa-moon"
-          );
-
-        }
-
-      }
-
-    }
-  );
-
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+    const isDark = document.body.classList.contains("dark-mode");
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    themeIcon.classList.toggle("fa-moon", !isDark);
+    themeIcon.classList.toggle("fa-sun", isDark);
+  });
+} catch (err) {
+  console.log(err.messege);
 }
-
 // ===============================
 // Page Ready
 // ===============================
 
-document.addEventListener(
-  "DOMContentLoaded",
-  () => {
-
-    document.body.classList.add(
-      "page-ready"
-    );
-
-  }
-);
+document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("page-ready");
+});

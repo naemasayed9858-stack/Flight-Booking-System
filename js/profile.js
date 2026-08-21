@@ -1,44 +1,51 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Theme Toggle Functionality
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const themeIcon = themeToggleBtn.querySelector('i');
+document.addEventListener("DOMContentLoaded", () => {
+  let user = JSON.parse(localStorage.getItem("currentUser"));
+  if (!user) return;
+  let fullName = `${user.firstName} ${user.lastName}`;
+  document.getElementById("display-name").textContent = fullName;
+  document.getElementById("full-name").value = fullName;
+  document.getElementById("email").value = user.email || "";
+  document.getElementById("phone").value = user.phone || "";
+  document.getElementById("passport").value = user.passport || "";
 
-    themeToggleBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark-theme');
-        
-        if (document.body.classList.contains('dark-theme')) {
-            themeIcon.className = 'fa-regular fa-sun';
-        } else {
-            themeIcon.className = 'fa-regular fa-moon';
-        }
-    });
+  let profileImg = document.getElementById("profile-img");
 
-    // 2. Avatar Preview Image Upload
-    const imageInput = document.getElementById('image-upload');
-    const profileImg = document.getElementById('profile-img');
+  if (user.profileImage) {
+    profileImg.src = user.profileImage;
+  }
 
-    imageInput.addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                profileImg.src = event.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-    });
+  // Upload Image
+  document.getElementById("image-upload").addEventListener("change", (e) => {
+    let file = e.target.files[0];
 
-    // 3. Form Submission & Name Dynamic Update
-    const profileForm = document.getElementById('profile-form');
-    const fullNameInput = document.getElementById('full-name');
-    const displayName = document.getElementById('display-name');
+    if (!file) return;
 
-    profileForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Update display name dynamically
-        displayName.textContent = fullNameInput.value;
+    let reader = new FileReader();
 
-        alert('Profile updated successfully!');
-    });
+    reader.onload = () => {
+      profileImg.src = reader.result;
+      user.profileImage = reader.result;
+
+      localStorage.setItem("currentUser", JSON.stringify(user));
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  // Save Profile
+  document.getElementById("profile-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let name = document.getElementById("full-name").value.trim();
+    let parts = name.split(/\s+/);
+
+    user.firstName = parts[0] || "";
+    user.lastName = parts.slice(1).join(" ") || "";
+    user.email = document.getElementById("email").value.trim();
+    user.phone = document.getElementById("phone").value.trim();
+    user.passport = document.getElementById("passport").value.trim();
+    localStorage.setItem("currentUser", JSON.stringify(user));
+    document.getElementById("display-name").textContent = name;
+    alert("Profile updated successfully!");
+  });
 });

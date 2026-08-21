@@ -1,28 +1,23 @@
-
 //must revise********************************************
-    function parseDurationToMinutes(durationStr) {
-    if (!durationStr) return 0;
-    let hours = 0;
-    let minutes = 0;
-    
-    const hoursMatch = durationStr.match(/(\d+)\s*h/i);
-    if (hoursMatch) {
-        hours = parseInt(hoursMatch[1], 10);
-    }
-    
-    const minutesMatch = durationStr.match(/(\d+)\s*m/i);
-    if (minutesMatch) {
-        minutes = parseInt(minutesMatch[1], 10);
-    }
-    
-    return (hours * 60) + minutes;
+function parseDurationToMinutes(durationStr) {
+  if (!durationStr) return 0;
+  let hours = 0;
+  let minutes = 0;
+  const hoursMatch = durationStr.match(/(\d+)\s*h/i);
+  if (hoursMatch) {
+    hours = parseInt(hoursMatch[1], 10);
+  }
+
+  const minutesMatch = durationStr.match(/(\d+)\s*m/i);
+  if (minutesMatch) {
+    minutes = parseInt(minutesMatch[1], 10);
+  }
+
+  return hours * 60 + minutes;
 }
 
-
-
-
-const rangeInput = document.getElementById('price-range');
-const rangeBubble = document.getElementById('rangeBubble');
+const rangeInput = document.getElementById("price-range");
+const rangeBubble = document.getElementById("rangeBubble");
 
 function updateBubble() {
   const val = Number(rangeInput.value);
@@ -34,107 +29,91 @@ function updateBubble() {
   rangeBubble.style.left = `${newPosition}%`;
 }
 
-rangeInput.addEventListener('input', updateBubble);
+rangeInput.addEventListener("input", updateBubble);
 
 updateBubble();
 
+const sortSelector = document.getElementById("sort");
+const flightsContainer =
+  document.getElementsByClassName("flights-container")[0];
+let destination = document.getElementById("destination");
+const airlinesSelector = document.querySelectorAll(".Airline-Selector")[0];
+const priceRange = document.getElementById("price-range");
 
+let index_data = JSON.parse(localStorage.getItem("city_search"));
 
+fetch("../data.json")
+  .then((response) => response.json())
+  .then((data) => {
+    const Allflights = data.flights.filter(
+      (flight) => flight.to.city.toLowerCase() == index_data.city,
+    );
+    let filteredFlights = Allflights;
+    const airlines = data.airlines;
+    destination.innerHTML = index_data.city;
 
+    //prepare the Airlines_Selector
+    for (const airline of airlines) {
+      const option = document.createElement("option");
+      option.innerHTML = airline.name;
+      option.value = airline.id;
 
+      //     airlinesSelector.forEach(selector => {
+      //     selector.appendChild(option.cloneNode(true));
+      // })
+      airlinesSelector.appendChild(option);
+    }
 
+    renderFlights(filteredFlights);
+    //filter by airline
+    airlinesSelector.addEventListener("change", function () {
+      applyFilters();
+    });
+    priceRange.addEventListener("change", function () {
+      applyFilters();
+    });
+    let selectedStops = [];
+    let stops = document.querySelectorAll(".form-check-input");
+    stops.forEach((i) => {
+      i.addEventListener("change", function (event) {
+        let checked = document.querySelectorAll(".form-check-input:checked");
+        selectedStops = Array.from(checked, (ch) => ch.value);
+        applyFilters();
+      });
+    });
+    sortSelector.addEventListener("change", function () {
+      applyFilters();
+    });
 
+    function applyFilters() {
+      filteredFlights = Allflights.filter((flight) => {
+        const selectedPrice = priceRange.value;
+        const selectedAirline = airlinesSelector.value;
+        const matchPrice = flight.price <= selectedPrice;
+        const matchAirline =
+          selectedAirline == "All" || flight.airlineId == selectedAirline;
+        const matchStops =
+          selectedStops.length == 0 ||
+          selectedStops.includes(String(flight.stops));
+        return matchPrice && matchAirline && matchStops;
+      });
 
+      const sortValue = sortSelector.value;
+      if (sortValue == "cheapest") {
+        filteredFlights.sort((a, b) => a.price - b.price);
+      } else if (sortValue == "fastest") {
+        filteredFlights.sort((a, b) => {
+          return (
+            parseDurationToMinutes(a.duration) -
+            parseDurationToMinutes(b.duration)
+          );
+        });
+      }
+      renderFlights(filteredFlights);
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-const sortSelector=document.getElementById('sort')
-const flightsContainer=document.getElementsByClassName('flights-container')[0]
-let destination=document.getElementById('destination')
-const airlinesSelector=document.querySelectorAll('.Airline-Selector')[0]
-const priceRange=document.getElementById('price-range')
-
-
-      let index_data = JSON.parse(localStorage.getItem("city_search"));
-      fetch('../data.json').then(response=>response.json())
-.then(data=>{
-    const Allflights=data.flights.filter(flight=>flight.to.city.toLowerCase()==index_data.city) 
-    let filteredFlights=Allflights   
-    const airlines=data.airlines
-    destination.innerHTML=index_data.city
-
-        //prepare the Airlines_Selector
-        for (const airline of airlines) {
-            const option=document.createElement('option')
-            option.innerHTML=airline.name 
-            option.value =airline.id;
-
-    //     airlinesSelector.forEach(selector => {
-    //     selector.appendChild(option.cloneNode(true));
-    // })
-    airlinesSelector.appendChild(option)
-        }
-    
-
-
-renderFlights(filteredFlights);
-//filter by airline
-    airlinesSelector.addEventListener('change', function () {
-        applyFilters()
-    })
-    priceRange.addEventListener('change', function () {
-        applyFilters()
-    })
-let selectedStops=[]
-let stops=document.querySelectorAll('.form-check-input')
-stops.forEach(i=>{
-    i.addEventListener('change',function(event){
-        let checked=document.querySelectorAll('.form-check-input:checked')
-        selectedStops=Array.from(checked,ch=>ch.value)
-        applyFilters()
-        
-        
-    })
-}
-)
-sortSelector.addEventListener('change',function(){
-    applyFilters()
-})
-
-
-
-function applyFilters(){
- filteredFlights=Allflights.filter(flight=>{
-    const selectedPrice=priceRange.value
-    const selectedAirline = airlinesSelector.value;
-    const matchPrice=flight.price<=selectedPrice
-    const matchAirline= selectedAirline=="All" ||   flight.airlineId==selectedAirline
-    const matchStops=selectedStops.length==0 || selectedStops.includes(String(flight.stops))    
-    return matchPrice && matchAirline && matchStops
- })
-
- const sortValue=sortSelector.value
- if(sortValue=="cheapest"){
-    filteredFlights.sort((a,b)=>a.price-b.price)
- }
- else if(sortValue=="fastest"){
-    filteredFlights.sort((a,b)=>{
-      return  parseDurationToMinutes(a.duration)-parseDurationToMinutes(b.duration)
-    }) }
- renderFlights(filteredFlights)
-}
-
- function renderFlights(filteredFlights){
-    if (filteredFlights.length === 0) {
+    function renderFlights(filteredFlights) {
+      if (filteredFlights.length === 0) {
         flightsContainer.innerHTML = `
             <div class="empty-state text-center py-5">
                 <img 
@@ -153,23 +132,18 @@ function applyFilters(){
         `;
 
         return;
-    }
+      }
 
-
-
-        flightsContainer.innerHTML = '';
-    for (const flight of filteredFlights) {
+      flightsContainer.innerHTML = "";
+      for (const flight of filteredFlights) {
         console.log(flight);
-        const airline=airlines.find(i=>i.id==flight.airlineId)
-        const airlineName=airline.name
-        const airlineLogo=airline.logo
+        const airline = airlines.find((i) => i.id == flight.airlineId);
+        const airlineName = airline.name;
+        const airlineLogo = airline.logo;
 
-
-
-    
-        const flightCard= document.createElement('div')
-        flightCard.classList.add('flight-card')
-        flightCard.innerHTML=`
+        const flightCard = document.createElement("div");
+        flightCard.classList.add("flight-card");
+        flightCard.innerHTML = `
                 
                         <div class="up d-flex align-items-center mt-0">
                             <div class="left ">
@@ -217,22 +191,17 @@ function applyFilters(){
         
         
         
-        `
-        flightsContainer.appendChild(flightCard)
-
-
-        
+        `;
+        flightsContainer.appendChild(flightCard);
+      }
     }
-}
- function viewDetails(flightID){
-    window.location.href=`../html/flight-details.html?id=${flightID}`
- }
- window.viewDetails = viewDetails;
-})
-.catch(error=>{
-    console.log("Error fetching data =>",error)
-})
-
-
+    function viewDetails(flightID) {
+      window.location.href = `../html/flight-details.html?id=${flightID}`;
+    }
+    window.viewDetails = viewDetails;
+  })
+  .catch((error) => {
+    console.log("Error fetching data =>", error);
+  });
 
 //npx json-server --watch data.json

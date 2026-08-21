@@ -1,4 +1,3 @@
-// import { getUser } from "./data";
 let registerForm = document.getElementById("registerForm");
 let password = document.getElementById("password");
 let confirmPassword = document.getElementById("confirmPassword");
@@ -8,6 +7,7 @@ let id = document.getElementById("id");
 let themeToggle = document.getElementById("theme-toggle");
 let themeIcon = themeToggle.querySelector("i");
 let savedTheme = localStorage.getItem("theme");
+const navbar = document.getElementById("navbar");
 showPassword.addEventListener("click", function () {
     let icon = showPassword.querySelector("i");
     if (password.type === "password") {
@@ -166,5 +166,12 @@ themeToggle.addEventListener("click", function () {
         localStorage.setItem("theme", "light");
         themeIcon.classList.remove("fa-sun");
         themeIcon.classList.add("fa-moon");
+    }
+});
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
     }
 });
