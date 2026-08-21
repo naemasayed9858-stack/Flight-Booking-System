@@ -52,6 +52,16 @@
       "phone": "01064068143",
       "nationality": "Egyptian",
       "id": "DTogGwTw6Ww"
+    },
+    {
+      "_id": "111",
+      "firstName": "mena",
+      "lastName": "gamal",
+      "email": "emyabozina56@gmail.com",
+      "password": "Password123",
+      "phone": "01080371136",
+      "nationality": "Syrian",
+      "id": "U0Rmfc_UfLg"
     }
   ],
   "airlines": [
@@ -696,31 +706,47 @@
   "offers": [
     {
       "id": "1",
-      "image": "/images/offers/Paris-Tower.png",
+      "image": "/images/offers/paris.png",
       "title": "Summer Escape",
-      "description": "Save up to 20% on selected international flights.",
+      "description": "Beat the heat with curated fares. Limited availability — book before they go.",
       "discountPercent": 20,
       "code": "SUMMER20",
-      "validUntil": "2026-09-30",
+      "validUntil": "30-8-2026",
       "destinationIds": [
         1,
         2,
         3
-      ]
+      ],
+     "flightIds": [6, 24, 30, 5]
     },
     {
       "id": "2",
-      "image": "/images/offers/Paris-Tower.png",
+      "image": "/images/offers/kamel.png",
       "title": "Early Bird",
       "description": "Book early and get special fares on selected routes.",
       "discountPercent": 15,
       "code": "EARLY15",
-      "validUntil": "2026-10-31",
+      "validUntil": "10-9-2026",
       "destinationIds": [
         4,
         5,
         6
-      ]
+      ],
+       "flightIds": [1, 16, 39]
+    },{
+      "id": "3",
+      "image": "/images/offers/tower.png",
+      "title": "Weekend Getaway",
+      "description": "Make the most of your weekend with special fares on short-haul routes.",
+      "discountPercent": 70,
+      "code": "WEEKGT",
+      "validUntil": "25-09-2026",
+      "destinationIds": [
+        7,
+        9
+      ],
+    "flightIds": [1,3]
+
     }
   ],
   "flights": [
@@ -832,7 +858,7 @@
     },
     {
       "id": "3",
-      "airlineId": 1,
+      "airlineId": 2,
       "flightNumber": "SK145",
       "from": {
         "airportId": 1,
@@ -847,10 +873,10 @@
       "departureDate": "2026-08-23",
       "departureTime": "08:00 AM",
       "arrivalTime": "12:30 PM",
-      "duration": "7h 30m",
+      "duration": "5h 30m",
       "stops": 0,
       "stopLabel": "Non-stop",
-      "price": 599,
+      "price": 700,
       "currency": "USD",
       "gate": "A20",
       "terminalDeparture": "4",

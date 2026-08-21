@@ -35,7 +35,7 @@ const offersContainer=document.getElementsByClassName('offers-container')[0]
                 <p  class="m-0">Valid Until</p>
                 <h6>${validUntil}</h6>
             </div>
-            <button class="offer-details">Explore Offer</button>
+            <button class="offer-details" onclick="viewOfferFlights(${offer.id})">Explore Offer</button>
          </div>
          </div>
        
@@ -48,7 +48,11 @@ offersContainer.appendChild(offerCard);
     
  }
  renderOffers(offers)
+function viewOfferFlights(offerID){
+    window.location.href=`offer-flights.html?id=${offerID}`
+}
 
+window.viewOfferFlights=viewOfferFlights;
 
 
 

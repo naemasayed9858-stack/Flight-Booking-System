@@ -556,3 +556,28 @@ body {
     transform: none !important;
   }
 }
+
+.hero{
+display: flex;
+height: 289px;
+padding: 64px;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+}
+.hero h1{
+    color: var(--Frame5);
+}
+.hero p{
+    color: var(--Frame4);
+    font-size: 20px;
+}
+
+.destination-tag{
+    padding: 2px 10px;
+    background-color: #C8E6E2;
+    color: #086B5D;
+    border-radius: 50px;
+     width: fit-content;
+    white-space: nowrap;
+}

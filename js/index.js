@@ -84,8 +84,9 @@ form.addEventListener("submit", (e) => {
     to: cnto.value,
     date: dpt.value,
   };
-  localStorage.setItem("flight_search", JSON.stringify(searchData));
-  window.location.href = "./flights.html";
+
+  // localStorage.setItem("flight_search", JSON.stringify(searchData));
+  window.location.href = `./flights.html?from=${ctfm.value}&to=${cnto.value}`;
 });
 swap.addEventListener("click", () => {
   [ctfm.value, cnto.value] = [cnto.value, ctfm.value];
