@@ -1,17 +1,14 @@
 {
   "users": [
     {
-      "_id": "1",
-      "firstName": "Emma",
-      "lastName": "Gamal",
-      "email": "emma@gmail.com",
-      "password": "Emma1234",
-      "phone": "+20 1083711000",
-      "nationality": "Egyptian",
-      "bookings": [
-        1
-      ],
-      "id": "DnxmtxREuCU"
+      "_id": "3",
+      "firstName": "naema",
+      "lastName": "sayed",
+      "email": "naemasayed@gmail.com",
+      "password": "naema*658A",
+      "phone": "01158306986",
+      "nationality": "Kuwaiti",
+      "id": "_vEk5k78qdY"
     }
   ],
   "airlines": [
@@ -12175,40 +12172,7 @@
       }
     }
   ],
-  "bookings": [
-    {
-      "userId": 1,
-      "flightId": 30,
-      "seat": "12A",
-      "passenger": {
-        "firstName": "hana",
-        "lastName": "sayed",
-        "email": "naemasayed9858@gmail.com",
-        "phone": "01158306986",
-        "nationality": "nhhh"
-      },
-      "paymentMethod": "bank",
-      "bookingDate": "20/08/2026",
-      "status": "confirmed",
-      "id": "y9c4YLnMRXg"
-    },
-    {
-      "userId": 1,
-      "flightId": 30,
-      "seat": "12A",
-      "passenger": {
-        "firstName": "hana",
-        "lastName": "sayed",
-        "email": "naemasayed9858@gmail.com",
-        "phone": "01158306999",
-        "nationality": "nhhh"
-      },
-      "paymentMethod": "card",
-      "bookingDate": "20/08/2026",
-      "status": "confirmed",
-      "id": "ATHWoec65C0"
-    }
-  ],
+  "bookings": [],
   "about": {
     "title": "About Flyra",
     "description": "Flyra connects travelers to destinations around the world with a focus on comfort, hospitality and reliable aviation services.",
