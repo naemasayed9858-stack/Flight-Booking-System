@@ -45,11 +45,93 @@ body {
 body.page-ready {
     visibility: visible;
 }
+header {
+    height: 90px !important;
+}
 
 .container {
-  width: 80%;
-  margin: 50px auto;
+
+    max-width: 1100px;
+
+    width: 100%;
+
+    margin: 0 auto;
+
+    padding: 20px 20px ;
 }
+.navbar {
+
+    height: 90px;
+    min-height: 60px;
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0;
+
+    background-color: var(--bg-color);
+
+    border-bottom: 1px solid var(--border-color);
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 1.5rem;
+
+    font-weight: bold;
+
+    color: var(--primary-color);
+}
+/* =========================================================
+   NAVBAR LINKS
+========================================================= */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 25px;
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: var(--text-nav);
+
+    font-size: 14px !important;
+
+    /* font-weight: 400 !important; */
+
+    transition: color 0.2s ease;
+}
+
+
+.nav-links a:hover {
+
+    color: var(--primary-color);
+}
+
 
 h1 {
   text-align: center;
@@ -173,6 +255,23 @@ textarea {
   border: 0;
   border-radius: 10px;
 }
+.login-btn {
+  text-decoration: none;
+  background: transparent;
+  color: var(--Frame16) !important;
+  border: 1px solid var(--Frame15);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: var(--Frame6);
+  color: var(--White) !important;
+  transform: translateY(-2px);
+}
+
 
 .nav-links {
     padding: 20px 80px;
@@ -181,8 +280,8 @@ textarea {
 
 .nav-link {
     color: var(--Frame22) !important;
-    font-size: 18px;
-    margin: 0 15px;
+    font-size: 15px;
+    margin: 0 10px;
 }
 
 .nav-link:hover {

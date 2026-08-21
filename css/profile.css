@@ -115,12 +115,10 @@ body {
     min-height: 100vh;
 
     overflow-x: hidden;
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
 }
-
+header {
+    height: 90px !important;
+}
 
 /* =========================================================
    NAVBAR
@@ -293,7 +291,7 @@ body {
 
     margin: 0 auto;
 
-    padding: 25px 20px;
+    padding: 20px 20px ;
 }
 
 

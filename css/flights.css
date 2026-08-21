@@ -931,6 +931,9 @@ body.dark-mode .form-select:focus {
 /* =========================================================
    SMOOTH THEME TRANSITION
 ========================================================= */
+header {
+    height: 90px !important;
+}
 
 .navbar,
 .filters,

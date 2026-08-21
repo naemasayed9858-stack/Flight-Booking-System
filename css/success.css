@@ -104,6 +104,9 @@ body {
 /* =========================
    NAVBAR
 ========================= */
+header {
+    height: 90px !important;
+}
 
 .navbar-brand img {
 

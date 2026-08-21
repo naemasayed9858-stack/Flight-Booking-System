@@ -9,6 +9,9 @@ const currentUser = localStorage.getItem("currentUser");
 (function updateAuthButton() {
   if (currentUser) {
     authBtn.textContent = "Logout";
+    authBtn.style.backgroundColor= "rgb(234, 67, 67)";
+    authBtn.style.color= "white";
+    authBtn.style.outline= "none";
     profile.style.display = "inline-block";
   } else {
     authBtn.textContent = "Login";

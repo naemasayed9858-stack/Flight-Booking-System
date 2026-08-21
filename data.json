@@ -1,6 +1,15 @@
 {
   "users": [
-   
+    {
+      "_id": "2",
+      "firstName": "hana",
+      "lastName": "sayed",
+      "email": "naemasayed@gmail.com",
+      "password": "naema*658A",
+      "phone": "01158306986",
+      "nationality": "British",
+      "id": "XFK-8ak22gk"
+    }
   ],
   "airlines": [
     {
@@ -12163,7 +12172,24 @@
       }
     }
   ],
-  "bookings": [],
+  "bookings": [
+    {
+      "userId": "3",
+      "flightId": 73,
+      "seat": "12A",
+      "passenger": {
+        "firstName": "hana",
+        "lastName": "sayman",
+        "email": "naemasayed765@gmail.com",
+        "phone": "01158306986",
+        "nationality": "egyption"
+      },
+      "paymentMethod": "bank",
+      "bookingDate": "21/08/2026",
+      "status": "confirmed",
+      "id": "1PFQb-NDY2c"
+    }
+  ],
   "about": {
     "title": "About Flyra",
     "description": "Flyra connects travelers to destinations around the world with a focus on comfort, hospitality and reliable aviation services.",
