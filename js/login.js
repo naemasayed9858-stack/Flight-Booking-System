@@ -8,6 +8,7 @@ let accountsList = document.getElementById("savedAccounts");
 let themeToggle = document.getElementById("theme-toggle");
 let themeIcon = themeToggle.querySelector("i");
 let savedTheme = localStorage.getItem("theme");
+const navbar = document.getElementById("navbar");
 let savedAccounts = JSON.parse(localStorage.getItem("savedAccounts")) || [];
 savedAccounts.forEach(function (account) {
     let option = document.createElement("option");
@@ -103,5 +104,12 @@ themeToggle.addEventListener("click", function () {
         localStorage.setItem("theme", "light");
         themeIcon.classList.remove("fa-sun");
         themeIcon.classList.add("fa-moon");
+    }
+});
+window.addEventListener("scroll", function () {
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
     }
 });

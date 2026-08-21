@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,15 +10,16 @@
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="../css/signup.css">
 </head>
+
 <body>
     <header>
-        <nav class="navbar navbar-expand-md nav-links">
+        <nav class="navbar navbar-expand-md nav-links" id="navbar">
             <a class="navbar-brand" href="index.html">
                 <img src="../assets/image 15.svg" alt="">
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <!-- <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
                 <i class="fa-solid fa-bars"></i>
-            </button>
+            </button> -->
             <div class="collapse navbar-collapse" id="navbarMenu">
                 <div class="navbar-nav mx-auto">
                     <a class="nav-link" href="index.html">
@@ -29,7 +31,9 @@
                     <a class="nav-link" href="deals.html">
                         Offers
                     </a>
-                                <a class="nav-link" href="profile.html">Profile</a>
+                    <a class="nav-link" href="profile.html">
+                        Profile
+                    </a>
                     <a class="nav-link" href="contact.html">
                         Contact Us
                     </a>
@@ -40,8 +44,14 @@
                 <a href="login.html" class="login-btn d-none d-md-block">
                     Login
                 </a>
-                <button id="theme-toggle">
+            </div>
+            <div class="nav-top">
+                <button id="theme-toggle" type="button">
                     <i class="fa-solid fa-moon"></i>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+                        aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
                 </button>
             </div>
         </nav>
@@ -57,16 +67,16 @@
                 </p>
             </div>
             <form class="auth-form" id="registerForm">
-                <div class="form-group">
+                <!-- <div class="form-group">
                     <label>ID</label>
                     <div class="input-field">
                         <span class="icon">
                             <i class="fa-solid fa-id-card"></i>
                         </span>
-                        <input type="number" id="id" placeholder="Enter your ID">
+                        <input type="text" id="id" placeholder="Enter your ID" inputmode="numeric">
                     </div>
                     <span class="error-message" id="idError"></span>
-                </div>
+                </div> -->
                 <div class="form-group">
                     <label>First Name</label>
                     <div class="input-field">
@@ -184,4 +194,5 @@
         integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF"
         crossorigin="anonymous"></script>
 </body>
+
 </html>
