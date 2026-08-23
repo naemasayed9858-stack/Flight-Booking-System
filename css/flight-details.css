@@ -180,7 +180,7 @@ header {
 
     margin: auto;
 
-    padding: 7px 10px;
+    padding:10x 10px;
 
     display: flex;
 
@@ -279,7 +279,7 @@ header {
 
 .nav-header {
 
-    padding: 22px 0 0;
+    padding: 10px 0 0;
 }
 
 .nav-header ul {
@@ -309,7 +309,7 @@ header {
 
 .title {
 
-    margin: 12px 0 18px;
+    margin: 0px 0 18px;
 }
 
 .title p {

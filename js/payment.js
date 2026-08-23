@@ -1,5 +1,4 @@
 
-
 const summaryDetails = document.querySelector(".summary-details");
 const pricingDetails = document.querySelector(".pricing-details");
 const paymentFields = document.querySelector(".payment-fields");
@@ -7,14 +6,11 @@ const paymentInputs = document.querySelectorAll("input[type='radio']");
 const form = document.querySelector(".form");
 const confirmBtn = document.querySelector(".confirm-btn");
 
-
 // Store the selected payment method
 let selectedPaymentMethod = null;
 
-
 // Get the logged-in user from localStorage
 const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-
 const userId = currentUser?._id;
 
 // Check if the user is logged in
@@ -29,7 +25,7 @@ const params = new URLSearchParams(window.location.search);
 const flightId = params.get("id");
 
 
-// Load flight information
+// Load flight 
 loadFlight();
 
 
@@ -68,13 +64,11 @@ paymentInputs.forEach(input => {
     });
 });
 
-
 // ==============================
 // Display Card Payment
 // ==============================
 
 function displayCard() {
-
     // Add card payment fields
     paymentFields.innerHTML = `
         <div class="card-details">
@@ -83,14 +77,12 @@ function displayCard() {
                 <input type="text" id="card_number"
                     placeholder="1234 5678 9012 3456">
             </div>
-
             <div class="card-bottom">
                 <div class="expiry">
                     <label>Expiry Date *</label>
                     <input type="text" id="expiry"
                         placeholder="MM/YY">
                 </div>
-
                 <div class="cvv">
                     <label>CVV *</label>
                     <input type="text" id="cvv"
@@ -106,14 +98,11 @@ function displayCard() {
         </div>
     `;
 }
-
-
 // ==============================
 // Display Bank Payment
 // ==============================
 
 function displayBank() {
-
     // Add bank payment fields
     paymentFields.innerHTML = `
         <div class="card-details">
@@ -122,21 +111,18 @@ function displayBank() {
                 <input type="text" id="bank_name"
                     placeholder="Enter Bank Name">
             </div>
-
             <div class="card-bottom">
                 <div class="expiry">
                     <label>Account Number *</label>
                     <input type="text" id="account_number"
                         placeholder="Enter Account Number">
                 </div>
-
                 <div class="cvv">
                     <label>Branch Code *</label>
                     <input type="text" id="branch_code"
                         placeholder="Enter Branch Code">
                 </div>
             </div>
-
             <div class="cardholder-name">
                 <label>Account Holder Name *</label>
                 <input type="text" id="account_holder"
@@ -145,14 +131,11 @@ function displayBank() {
         </div>
     `;
 }
-
-
 // ==============================
 // Display Wallet Payment
 // ==============================
 
 function displayWallet() {
-
     // Add wallet payment fields
     paymentFields.innerHTML = `
         <div class="card-details">
@@ -161,21 +144,18 @@ function displayWallet() {
                 <input type="text" id="wallet_provider"
                     placeholder="Vodafone Cash">
             </div>
-
             <div class="card-bottom">
                 <div class="expiry">
                     <label>Wallet Phone Number *</label>
                     <input type="text" id="wallet_phone"
                         placeholder="01XXXXXXXXX">
                 </div>
-
                 <div class="cvv">
                     <label>Wallet PIN *</label>
                     <input type="password" id="wallet_pin"
                         placeholder="****">
                 </div>
             </div>
-
             <div class="cardholder-name">
                 <label>Wallet Owner Name *</label>
                 <input type="text" id="wallet_owner"
@@ -184,56 +164,42 @@ function displayWallet() {
         </div>
     `;
 }
-
-
 // ==============================
 // Load Flight Information
 // ==============================
-
 async function loadFlight() {
-
-    // Get flight data using the flight ID
+    // Get flight data 
     const response = await fetch(
         `http://localhost:3000/flights/${flightId}`
     );
-
     const flight = await response.json();
-
-
     // Get airline data using airline ID
     const airlineResponse = await fetch(
         `http://localhost:3000/airlines/${flight.airlineId}`
     );
 
     const airline = await airlineResponse.json();
-
-
     // Display flight summary
     summaryDetails.innerHTML = `
         <div class="summary-item">
             <p class="label">Flight</p>
             <p class="value">${airline.name}</p>
         </div>
-
         <div class="summary-item">
             <p class="label">Route</p>
             <p class="value">
                 ${flight.from.code} → ${flight.to.code}
             </p>
         </div>
-
         <div class="summary-item">
             <p class="label">Departure</p>
             <p class="value">${flight.departureTime}</p>
         </div>
-
         <div class="summary-item">
             <p class="label">Duration</p>
             <p class="value">${flight.duration}</p>
         </div>
     `;
-
-
     // Display flight price details
     pricingDetails.innerHTML = `
         <div class="price-row">
@@ -252,8 +218,6 @@ async function loadFlight() {
         </div>
     `;
 }
-
-
 // ==============================
 // Validate Input
 // ==============================
@@ -262,14 +226,11 @@ function validateInput(id, regex) {
 
     // Get the input
     const input = document.getElementById(id);
-
     // Stop if the input does not exist
     if (!input) return false;
 
-
     // Check the input value
     const valid = regex.test(input.value.trim());
-
 
     // Show red border if the value is invalid
     input.style.border = valid
@@ -279,48 +240,36 @@ function validateInput(id, regex) {
     return valid;
 }
 
-
 // ==============================
 // Validate Passenger Information
 // ==============================
 
 function validatePassenger() {
-
     // Validate first name
     const firstName = validateInput(
         "first_name",
         /^[a-zA-Z]{3,}$/
     );
-
-
     // Validate last name
     const lastName = validateInput(
         "last_name",
         /^[a-zA-Z]{3,}$/
     );
-
-
     // Validate email
     const email = validateInput(
         "email",
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     );
-
-
     // Validate phone number
     const phone = validateInput(
         "phone",
         /^01[0125]\d{8}$/
     );
-
-
     // Validate nationality
     const nationality = validateInput(
         "nationality",
         /^[a-zA-Z ]{3,}$/
     );
-
-
     // Return true only if all fields are valid
     return firstName &&
         lastName &&
@@ -329,13 +278,10 @@ function validatePassenger() {
         nationality;
 }
 
-
 // ==============================
 // Validate Payment Information
 // ==============================
-
 function validatePayment() {
-
     // Make sure a payment method is selected
     if (!selectedPaymentMethod) {
         alert("Please select a payment method");
@@ -367,8 +313,6 @@ function validatePayment() {
             )
         );
     }
-
-
     // Validate Bank fields
     if (selectedPaymentMethod === "bank") {
         return (
@@ -393,9 +337,7 @@ function validatePayment() {
             )
         );
     }
-
-
-    // Validate Wallet fields
+    // Validate Wallet 
     return (
         validateInput(
             "wallet_provider",
@@ -419,7 +361,6 @@ function validatePayment() {
     );
 }
 
-
 // ==============================
 // Confirm Booking
 // ==============================
@@ -429,13 +370,11 @@ confirmBtn.addEventListener("click", async event => {
     // Prevent form submission
     event.preventDefault();
 
-
     // Validate passenger information
     if (!validatePassenger()) {
         alert("Please enter valid passenger information");
         return;
     }
-
 
     // Validate payment information
     if (!validatePayment()) {
@@ -447,10 +386,8 @@ confirmBtn.addEventListener("click", async event => {
     const booking = {
         userId: userId,
         flightId: Number(flightId),
-
-        // Temporary seat
+        //  seat
         seat: "12A",
-
         // Passenger information
         passenger: {
             firstName: document.getElementById("first_name").value,
@@ -462,10 +399,8 @@ confirmBtn.addEventListener("click", async event => {
 
         // Selected payment method
         paymentMethod: selectedPaymentMethod,
-
         // Current booking date
         bookingDate: new Date().toLocaleDateString("en-GB"),
-
         // Booking status
         status: "confirmed"
     };
@@ -477,7 +412,6 @@ confirmBtn.addEventListener("click", async event => {
     );
 
     const bookings = await response.json();
-
 
     // Check if this user already booked this flight
     const alreadyBooked = bookings.some(
@@ -493,8 +427,6 @@ confirmBtn.addEventListener("click", async event => {
         alert("You already booked this flight.");
         return;
     }
-
-
     // Create a new booking
     await createBooking(booking);
 });
@@ -511,31 +443,26 @@ async function createBooking(booking) {
         "http://localhost:3000/bookings",
         {
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify(booking)
         }
     );
 
-
-    // Check if the booking was created successfully
     if (!response.ok) {
         alert("Booking failed");
         return;
     }
 
-
-    // Save the latest booking
+    // Save
     localStorage.setItem(
         "userbooking",
         JSON.stringify(booking)
     );
 
 
-    // Go to success page
+    // success page
     window.location.href =
         `../html/success.html?id=${flightId}`;
 };

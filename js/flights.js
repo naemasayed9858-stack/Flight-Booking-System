@@ -117,7 +117,7 @@ fetch("../data.json")
         flightsContainer.innerHTML = `
             <div class="empty-state text-center py-5">
                 <img 
-                    src="../images/empty-result.png" 
+                    src="../images/empty-state.png" 
                     alt="No flights found"
                     class="empty-state-img"
                 >
@@ -147,7 +147,7 @@ fetch("../data.json")
                 
                         <div class="up d-flex align-items-center mt-0">
                             <div class="left ">
-                            <div class="logo" style="background-image: url(${airlineLogo});"></div>
+                           <img src="${airlineLogo}" width="60px" >
                             <div class="d-flex flex-column  justify-content-center pt-3 ps-2">
                             <p class="Airline-name m-0">${airlineName}</p>
                             <p class="stops m-0">${flight.stopLabel}</p>

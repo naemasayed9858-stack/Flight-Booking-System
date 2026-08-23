@@ -1,0 +1,292 @@
+/* =========================================================
+    FLYRA - OFFERS PAGE (UNIFIED FULL BACKGROUND & CENTERED)
+========================================================= */
+
+:root {
+    /* LIGHT MODE */
+    --White_BG: #F9FAFB;
+    --Frame22: #043D35;
+    --Secondary_Text: #4A5565;
+    --gray-shade: #F3F4F6;
+    --Frame15: #AEB6C5;
+    --Frame14: #99A1AF;
+    --Frame3: #788290;
+    --Frame13: #C8E6E2;
+    --primary: #086B5D;
+    --Main_Text: #0E2A26;
+    --text: #043D35;
+
+    /* EXTRA COLORS */
+    --card-bg: #FFFFFF;
+    --input-bg: #F7F9F9;
+    --input-border: #D6DEDC;
+    --border-color: #E3E8E7;
+    --soft-green: #EEF8F6;
+    --shadow-color: rgba(4, 61, 53, 0.10);
+    --hover-shadow: rgba(4, 61, 53, 0.16);
+    --line-color: #DCE5E2;
+    --logo-bg: #043D35;
+    --white: #FFFFFF;
+    --badge-discount: #F15A29;
+}
+
+/* DARK MODE - SINGLE UNIFIED BACKGROUND COLOR */
+body.dark-mode {
+    --White_BG: #0A1C18;
+    --Frame22: #A4E5DA;
+    --Secondary_Text: #9EB5B0;
+    --gray-shade: #0A1C18;
+    --Frame15: #506B66;
+    --Frame14: #79918D;
+    --Frame3: #9EB5B0;
+    --Frame13: #133832;
+    --primary: #19A995;
+    --Main_Text: #F1FAF8;
+    --text: #087A69;
+
+    /* EXTRA COLORS DARK MODE */
+    --card-bg: #0C241F;
+    --input-bg: #0A1C18;
+    --input-border: #163832;
+    --border-color: #163832;
+    --soft-green: #123E37;
+    --shadow-color: rgba(0, 0, 0, 0.30);
+    --hover-shadow: rgba(0, 0, 0, 0.50);
+    --line-color: #163832;
+    --logo-bg: #043D35;
+    --white: #FFFFFF;
+    --badge-discount: #F15A29;
+}
+
+/* RESET & BASE */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, 
+body {
+    background-color: var(--White_BG) !important;
+    color: var(--Main_Text);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+}
+
+/* CONTAINER CENTERIFICAION (توسيط المحتوى الرئيسي) */
+main, 
+.container, 
+.container-fluid {
+    background-color: transparent !important;
+    max-width: 1280px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* GRID / ROW CENTERING (توسيط كروت العروض في المنتصف) */
+.row, 
+.offers-grid,
+main .d-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center !important;
+    align-items: stretch;
+    gap: 24px;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* NAVBAR & HEADER */
+header,
+nav,
+.navbar {
+    height: 90px !important;
+    background-color: var(--White_BG) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    margin: 0 !important;
+}
+
+/* HERO SECTION */
+.hero {
+    display: flex;
+    min-height: 220px;
+    padding: 40px 20px 40px 20px;
+    margin: 0 auto !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: transparent !important;
+    border: none;
+}
+
+.hero h1 {
+    color: var(--Main_Text);
+    margin-top: 0 !important;
+}
+
+.hero p {
+    color: var(--Secondary_Text);
+    font-size: 20px;
+}
+
+.region {
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--primary);
+}
+
+/* OFFER CARD */
+.offer-card {
+    background-color: var(--card-bg) !important;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 28px var(--shadow-color);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease;
+    overflow: hidden;
+    max-width: 380px; /* تحديد أقصى عرض لكل كارت */
+    width: 100%;
+}
+
+.offer-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px var(--hover-shadow);
+    border-color: var(--primary);
+    cursor: pointer;
+}
+
+/* IMAGE & BADGE */
+.image-container {
+    position: relative;
+}
+
+.image-container img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.off {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--badge-discount);
+    color: var(--white);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* CARD BODY */
+.body {
+    padding: 16px 20px 20px 20px;
+    background-color: var(--card-bg) !important;
+}
+
+.body h6 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--Main_Text);
+    margin-bottom: 8px;
+}
+
+.destination-tag {
+    padding: 2px 10px;
+    background-color: var(--Frame13);
+    color: var(--primary);
+    border-radius: 50px;
+    width: fit-content;
+    white-space: nowrap;
+}
+
+.tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line-color);
+    margin: 12px 0;
+}
+
+/* CTA & BUTTONS */
+.cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.offer-details {
+    padding: 8px 14px;
+    color: var(--white);
+    background-color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    width: fit-content;
+    height: fit-content;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.offer-details:hover {
+    background-color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.offer-details:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+.valid-until {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: var(--Secondary_Text);
+}
+
+/* DARK MODE OVERRIDES */
+body.dark-mode header,
+body.dark-mode nav,
+body.dark-mode .navbar,
+body.dark-mode .bg-white {
+    background-color: var(--White_BG) !important;
+    border-color: var(--border-color) !important;
+}
+
+body.dark-mode .text-dark {
+    color: var(--Main_Text) !important;
+}
+
+body.dark-mode .text-secondary {
+    color: var(--Secondary_Text) !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: var(--input-bg);
+    border-color: var(--input-border);
+    color: var(--Main_Text);
+}
+
+body.dark-mode .form-control::placeholder {
+    color: var(--Frame14);
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--Main_Text);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(25, 169, 149, 0.12);
+}

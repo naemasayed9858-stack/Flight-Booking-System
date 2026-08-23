@@ -21,7 +21,6 @@ function displayData(flight, airline) {
       <img src="${airline.logo}" alt="" width="50">
       <p>${airline.name}</p>
     `;
-
   place.innerHTML = `
       <span>${flight.from.code}</span>
       <div class="flight-duration">

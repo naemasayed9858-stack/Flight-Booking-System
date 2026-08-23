@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const bookingSection = document.querySelector(".booking-section");
     const themeToggle = document.getElementById("theme-toggle");
-    const Nationality = document.getElementById("Nationality");
+    const Nationality = document.getElementById("nationality");
     const themeIcon = themeToggle?.querySelector("i");
 
     if (!userId) {
@@ -12,42 +12,39 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.href = "login.html";
         return;
     }
-
     // Display current user data
     const fullName = `${currentUser.firstName} ${currentUser.lastName}`;
-
     document.getElementById("display-name").textContent = fullName;
     document.getElementById("full-name").value = fullName;
     document.getElementById("email").value = currentUser.email;
     document.getElementById("phone").value = currentUser.phone || "";
     Nationality.value=currentUser.nationality
-
     // Dark mode
     themeToggle?.addEventListener("click", () => {
         document.body.classList.toggle("dark-theme");
-
         themeIcon.className =
             document.body.classList.contains("dark-theme")
                 ? "fa-regular fa-sun"
                 : "fa-regular fa-moon";
     });
     // Save profile information
-    document.getElementById("profile-form")?.addEventListener("submit", e => {
-        e.preventDefault();
+    // document.getElementById("profile-form")?.addEventListener("submit", e => {
+    //     e.preventDefault();
 
-        document.getElementById("display-name").textContent =
-            document.getElementById("full-name").value;
+    //     document.getElementById("display-name").textContent =
+    //         document.getElementById("full-name").value;
+    //         currentUser.firstName=document.getElementById("full-name").value.split(" ")[0]
+    //            currentUser.lastName=document.getElementById("full-name").value.split(" ")[1]
 
-        alert("Profile updated successfully!");
-    });
-
+    //     alert("Profile updated successfully!");
+       
+    // });
     loadBookings();
 
     // Load user's bookings
     async function loadBookings() {
         const response = await fetch("http://localhost:3000/bookings");
         const bookings = await response.json();
-
         const userBookings = bookings.filter(
             booking => String(booking.userId) === String(userId)
         );
@@ -64,13 +61,11 @@ document.addEventListener("DOMContentLoaded", () => {
             const flightResponse = await fetch(
                 `http://localhost:3000/flights/${booking.flightId}`
             );
-
             const flight = await flightResponse.json();
 
             const airlineResponse = await fetch(
                 `http://localhost:3000/airlines/${flight.airlineId}`
             );
-
             const airline = await airlineResponse.json();
 
             const ticket = document.createElement("div");
@@ -102,13 +97,11 @@ document.addEventListener("DOMContentLoaded", () => {
                         <p>${flight.to.city}</p>
                     </div>
                 </div>
-
                 <div class="ticket-details">
                     <div class="detail-item">
                         <span>Date</span>
                         <strong>${flight.departureDate}</strong>
                     </div>
-
                     <div class="detail-item">
                         <span>Time</span>
                         <strong>${flight.departureTime}</strong>
@@ -140,7 +133,6 @@ document.addEventListener("DOMContentLoaded", () => {
                             method: "DELETE"
                         }
                     );
-
                     if (response.ok) {
                         ticket.remove();
                         alert("Flight cancelled successfully.");

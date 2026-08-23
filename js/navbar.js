@@ -27,7 +27,7 @@ try {
     window.location.href = "../html/login.html";
   });
 } catch (err) {
-  console.log(err.messege);
+  console.log(err.message);
 }
 
 // ===============================

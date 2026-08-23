@@ -10,53 +10,32 @@
     ========================= */
 
     --White_BG: #F9FAFB;
-
     --Frame22: #043D35;
-
     --Secondary_Text: #4A5565;
-
     --gray-shade: #F3F4F6;
-
     --Frame15: #AEB6C5;
-
     --Frame14: #99A1AF;
-
     --Frame3: #788290;
-
     --Frame13: #C8E6E2;
-
     --primary: #086B5D;
-
     --Main_Text: #0E2A26;
-
     --text: #043D35;
-
 
     /* =========================
        EXTRA COLORS
     ========================= */
 
     --card-bg: #FFFFFF;
-
     --input-bg: #F7F9F9;
-
     --input-border: #D6DEDC;
-
     --border-color: #E3E8E7;
-
     --soft-green: #EEF8F6;
-
     --shadow-color: rgba(4, 61, 53, 0.10);
-
     --hover-shadow: rgba(4, 61, 53, 0.16);
-
     --line-color: #DCE5E2;
-
     --logo-bg: #043D35;
-
     --white: #FFFFFF;
 }
-
 
 /* =========================================================
    DARK MODE
@@ -66,883 +45,546 @@
 body.dark-mode {
 
     --White_BG: #071B18;
-
     --Frame22: #A4E5DA;
-
     --Secondary_Text: #B5C6C3;
-
     --gray-shade: #102C28;
-
     --Frame15: #506B66;
-
     --Frame14: #79918D;
-
     --Frame3: #9EB5B0;
-
     --Frame13: #164A43;
-
     --primary: #19A995;
-
     --Main_Text: #F1FAF8;
-
     --text: #087A69;
-
 
     /* =========================
        DARK EXTRA COLORS
     ========================= */
 
     --card-bg: #0C2723;
-
     --input-bg: #091F1C;
-
     --input-border: #294943;
-
     --border-color: #21413C;
-
     --soft-green: #123E37;
-
     --shadow-color: rgba(0, 0, 0, 0.40);
-
     --hover-shadow: rgba(0, 0, 0, 0.55);
-
     --line-color: #294943;
-
     --logo-bg: #043D35;
-
     --white: #FFFFFF;
 }
-
 
 /* =========================================================
    RESET
 ========================================================= */
 
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
 }
 
-
 /* =========================================================
-   BODY
+   BODY & MAIN CONTAINER LAYOUT FIXES
 ========================================================= */
 
 body {
-
     background-color: var(--White_BG);
-
     color: var(--Main_Text);
-
-    font-family:
-        'Segoe UI',
-        Tahoma,
-        Geneva,
-        Verdana,
-        sans-serif;
-
-    /* transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-
-    overflow-x: hidden; */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-
 a {
-
     text-decoration: none;
 }
 
+/* إلغاء المسافات الفارغة والتراكمات أعلى الصفحة */
+main, 
+.container, 
+.container-fluid,
+section {
+    margin-top: 0 !important;
+    padding-top: 20px !important;
+}
+
+/* إلغاء الهوامش الزائدة لأول عنصر داخل الصفحة */
+main > *:first-child,
+.row:first-of-type,
+.filters,
+.flight-card:first-child {
+    margin-top: 0 !important;
+}
 
 /* =========================================================
-   NAVBAR
+   NAVBAR & HEADER
 ========================================================= */
 
-.navbar {
-
-    width: 100%;
-
-    min-height: 60px;
-
-    background-color: var(--White_BG);
-
-    border-bottom: 1px solid var(--border-color);
-
-    transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease;
+header {
+    height: 90px !important;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
+.navbar {
+    width: 100%;
+    min-height: 90px;
+    background-color: var(--White_BG);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+    margin: 0 !important;
+}
 
 .navbar-brand img {
-
     height: 60px;
-
     width: auto;
 }
-
 
 /* Navbar links */
 
 .navbar-nav .nav-link {
-
     color: var(--Secondary_Text);
-
     font-weight: 500;
-
     font-size: 14px;
-
     transition: color 0.2s ease;
 }
 
-
 .navbar-nav .nav-link:hover {
-
     color: var(--primary) !important;
 }
-
 
 /* Outline button */
 
 .btn-outline-primary {
-
     color: var(--Secondary_Text);
-
     border-color: var(--primary);
-
     transition: all 0.2s ease;
 }
 
-
 .btn-outline-primary:hover {
-
     background-color: var(--primary);
-
     border-color: var(--primary);
-
     color: var(--white);
 }
-
 
 /* Primary button */
 
 .btn-primary {
-
     background-color: var(--primary);
-
     border-color: var(--primary);
-
     color: var(--white) !important;
-
     transition: all 0.2s ease;
 }
 
-
 .btn-primary:hover {
-
     background-color: var(--text);
-
     border-color: var(--text);
-
     color: var(--white) !important;
 }
-
 
 /* =========================================================
    NAVIGATION LINKS
 ========================================================= */
 
 .links nav ul {
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     gap: 25px;
-
     list-style: none;
 }
 
-
 .links nav ul li {
-
     font-size: 15px;
-
     cursor: pointer;
-
     color: var(--Secondary_Text);
-
     transition: color 0.2s ease;
 }
 
-
 .links nav ul li a {
-
     text-decoration: none;
-
     color: inherit;
 }
 
-
 .links nav ul li:hover {
-
     color: var(--primary);
 }
-
 
 /* =========================================================
    NAVBAR ACTIONS
 ========================================================= */
 
 .another {
-
     display: flex;
-
     align-items: center;
-
     gap: 12px;
 }
 
-
 .another button {
-
     padding: 13px;
-
     border: none;
-
     cursor: pointer;
 }
-
 
 /* Login */
 
 .login button,
 .login button a {
-
     background: transparent;
-
     color: var(--Secondary_Text);
-
     transition: color 0.2s ease;
 }
 
-
 .login button:hover,
 .login button:hover a {
-
     color: var(--primary);
 }
-
 
 /* Explore */
 
 .explore button {
-
     background: var(--primary);
-
     color: var(--white);
-
     border-radius: 8px;
-
     border: none;
-
-    box-shadow:
-        0 1px 3px rgba(0, 0, 0, 0.15),
-        0 1px 2px rgba(0, 0, 0, 0.08);
-
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-
 .explore button:hover {
-
     background-color: var(--text);
-
     transform: translateY(-1px);
 }
 
-
 .explore button a {
-
     color: var(--white);
 }
-
 
 /* =========================================================
    DESTINATION
 ========================================================= */
 
 #destination {
-
     font-size: 20px;
-
     font-weight: bold;
-
     color: var(--primary);
 }
-
 
 /* =========================================================
    FILTERS
 ========================================================= */
 
 .filters {
-
     background-color: var(--card-bg);
-
     border-radius: 14px;
-
     border: 1px solid var(--border-color);
-
-    box-shadow:
-        0 8px 28px var(--shadow-color);
-
+    box-shadow: 0 8px 28px var(--shadow-color);
     padding: 24px;
-
-    transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-
 
 /* =========================================================
    RANGE SLIDER
 ========================================================= */
 
 .form-range {
-
     accent-color: var(--primary);
 }
 
-
 .form-range::-webkit-slider-thumb {
-
     background-color: var(--primary);
-
     border: 3px solid var(--Frame13);
-
     box-shadow: none;
 }
-
 
 .form-range::-moz-range-thumb {
-
     background-color: var(--primary);
-
     border: 3px solid var(--Frame13);
-
     box-shadow: none;
 }
-
 
 /* =========================================================
    FLIGHT CARD
 ========================================================= */
 
 .flight-card {
-
     background-color: var(--card-bg);
-
     border-radius: 14px;
-
     border: 1px solid var(--border-color);
-
-    box-shadow:
-        0 8px 28px var(--shadow-color);
-
+    box-shadow: 0 8px 28px var(--shadow-color);
     display: flex;
-
     flex-direction: column;
-
     justify-content: center;
-
     padding: 24px;
-
-    margin: 16px 0;
-
-    transition:
-        transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-        box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-        border-color 0.3s ease,
-        background-color 0.3s ease;
+    margin-bottom: 16px;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s ease, background-color 0.3s ease;
 }
-
 
 .flight-card:hover {
-
     transform: translateY(-5px);
-
-    box-shadow:
-        0 12px 30px var(--hover-shadow);
-
+    box-shadow: 0 12px 30px var(--hover-shadow);
     border-color: var(--Frame13);
-
     cursor: pointer;
 }
-
 
 /* =========================================================
    TEXT
 ========================================================= */
 
 h6 {
-
     font-size: 20px;
-
     color: var(--Main_Text);
 }
-
 
 .Airline-name {
-
     font-weight: 600;
-
     font-size: 18px;
-
     color: var(--Main_Text);
 }
 
-
 .sub-title {
-
     font-size: 18px;
-
     color: var(--Secondary_Text);
 }
-
 
 label {
-
     font-size: 16px;
-
     color: var(--Secondary_Text);
 }
-
 
 /* =========================================================
    AIRLINE LOGO
 ========================================================= */
 
 .left {
-
     display: flex;
-
     align-items: center;
 }
 
-
 .logo {
-
     width: 54px;
-
     height: 54px;
-
     background-color: var(--logo-bg);
-
     border-radius: 50%;
-
     background-size: cover;
-
     background-repeat: no-repeat;
-
     background-position: center;
-
     border: 1px solid var(--border-color);
 }
-
 
 /* =========================================================
    PRICE
 ========================================================= */
 
 .price {
-
     font-size: 24px;
-
     font-weight: 700;
-
     color: var(--primary);
 }
-
 
 /* =========================================================
    VIEW DETAILS BUTTON
 ========================================================= */
 
 .view-details {
-
-    padding-top: 8px;
-
-    padding-bottom: 8px;
-
-    padding-right: 12px;
-
-    padding-left: 12px;
-
+    padding: 8px 12px;
     color: var(--white);
-
     background-color: var(--primary);
-
     border: none;
-
     border-radius: 6px;
-
     width: fit-content;
-
     white-space: nowrap;
-
-    transition:
-        background-color 0.2s ease,
-        transform 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
-
 
 .view-details:hover {
-
     background-color: var(--text);
-
     transform: translateY(-1px);
 }
-
 
 /* =========================================================
    CUSTOM BUTTON
 ========================================================= */
 
 .btnCostum {
-
     background-color: var(--primary);
-
     color: var(--white);
-
     border: none;
 }
 
-
 .btnCostum:hover {
-
     background-color: var(--text);
 }
-
 
 /* =========================================================
    LINE
 ========================================================= */
 
 .line {
-
     height: 1px;
-
     width: 100px;
-
     background-color: var(--line-color);
 }
-
 
 /* =========================================================
    RANGE CONTAINER
 ========================================================= */
 
 .range-container {
-
     position: relative;
-
     width: 100%;
-
     margin-top: 30px;
 }
-
-
-/* =========================================================
-   RANGE BUBBLE
-========================================================= */
-
-/*
-.range-bubble {
-
-    position: absolute;
-
-    top: -35px;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    background-color: var(--Frame22);
-
-    color: var(--white);
-
-    padding: 4px 8px;
-
-    border-radius: 4px;
-
-    font-size: 12px;
-
-    white-space: nowrap;
-
-    pointer-events: none;
-}
-
-
-.range-bubble::after {
-
-    content: '';
-
-    position: absolute;
-
-    bottom: -4px;
-
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    border-width: 4px 4px 0;
-
-    border-style: solid;
-
-    border-color:
-        var(--Frame22)
-        transparent
-        transparent;
-}
-*/
-
 
 /* =========================================================
    RESPONSIVE
 ========================================================= */
 
 @media (max-width: 1024px) {
-
     .info-content {
-
         flex-direction: column;
     }
 
-
     .order-summary {
-
         width: 100%;
-
         position: static;
     }
 
-
     .top {
-
         flex-direction: column;
     }
 }
-
 
 /* =========================================================
    TABLET
 ========================================================= */
 
 @media (max-width: 768px) {
-
     .cards {
-
         flex-direction: column;
     }
-
 
     .card-bottom {
-
         flex-direction: column;
     }
 
-
     .payment-info {
-
         padding: 20px 10px;
     }
-
 
     .passenger-infor,
     .payment_method,
     .order-summary {
-
         padding: 20px;
     }
 
-
     .info-content {
-
         gap: 20px;
     }
 
-
     .flight-card {
-
         padding: 20px;
     }
 
-
     .filters {
-
         padding: 20px;
     }
 }
-
 
 /* =========================================================
    MOBILE
 ========================================================= */
 
 @media (max-width: 576px) {
-
     .navbar-brand img {
-
         height: 50px;
     }
 
-
     .links nav ul {
-
         gap: 12px;
-
         flex-wrap: wrap;
     }
 
-
     .links nav ul li {
-
         font-size: 13px;
     }
 
-
     .another {
-
         gap: 7px;
     }
 
-
     .another button {
-
         padding: 9px;
     }
 
-
     .flight-card {
-
         padding: 18px;
-
         border-radius: 12px;
     }
 
-
     .Airline-name {
-
         font-size: 16px;
     }
 
-
     .sub-title {
-
         font-size: 15px;
     }
 
-
     .price {
-
         font-size: 20px;
     }
 
-
     .logo {
-
         width: 48px;
-
         height: 48px;
     }
 
-
     #destination {
-
         font-size: 18px;
     }
 }
-
 
 /* =========================================================
    DARK MODE - BOOTSTRAP OVERRIDES
 ========================================================= */
 
 body.dark-mode .bg-white {
-
     background-color: var(--card-bg) !important;
 }
 
-
 body.dark-mode .text-dark {
-
     color: var(--Main_Text) !important;
 }
 
-
 body.dark-mode .text-secondary {
-
     color: var(--Secondary_Text) !important;
 }
 
-
 body.dark-mode .form-control,
 body.dark-mode .form-select {
-
     background-color: var(--input-bg);
-
     border-color: var(--input-border);
-
     color: var(--Main_Text);
 }
 
-
 body.dark-mode .form-control::placeholder {
-
     color: var(--Frame14);
 }
 
-
 body.dark-mode .form-control:focus,
 body.dark-mode .form-select:focus {
-
     background-color: var(--input-bg);
-
     color: var(--Main_Text);
-
     border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px rgba(25, 169, 149, 0.12);
+    box-shadow: 0 0 0 3px rgba(25, 169, 149, 0.12);
 }
-
 
 /* =========================================================
    SMOOTH THEME TRANSITION
 ========================================================= */
-header {
-    height: 90px !important;
-}
 
 .navbar,
 .filters,
 .flight-card,
 body {
-
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }

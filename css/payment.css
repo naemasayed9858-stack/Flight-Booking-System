@@ -98,6 +98,7 @@ body {
     background-color: var(--Frame23);
 
     color: var(--Frame4);
+    padding-top: 0 !important;
 }
 
 
